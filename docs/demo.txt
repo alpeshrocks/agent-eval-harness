@@ -1,0 +1,136 @@
+
+$ uv run evals validate --suite suites/starter
+suites/starter: valid. Suite 'starter': 36 tasks in 3 categories, default trials 5, 0 warnings.
+
+$ uv run evals list-tasks --suite suites/starter --filter mt-0[1-4]*
+ID                          CATEGORY    GRADER        STEPS  SECONDS
+mt-01-fix-failing-test      multi_tool  programmatic     20      120
+mt-02-implement-slugify     multi_tool  programmatic     20      120
+mt-03-config-driven-report  multi_tool  programmatic     20      120
+mt-04-csv-to-sqlite         multi_tool  programmatic     20      120
+4 tasks
+
+$ uv run evals run --suite suites/starter --agent oracle --trials 3 --out runs/demo --run-id baseline --quiet
+
+run          baseline
+suite        starter (36 tasks x 3 trials)
+agent        oracle
+trials       108/108 completed, 108 passed, 0 errored
+success      100.0% [96.6, 100.0]
+cost/success $0.0000
+steps/task   1.83
+tool errors  0.0% [0.0, 1.9]
+latency      p50 151 ms, p90 269 ms
+  data_analysis            100.0% [90.4, 100.0]
+  file_manipulation        100.0% [90.4, 100.0]
+  multi_tool               100.0% [90.4, 100.0]
+run dir      runs/demo/baseline
+
+$ uv run evals run --suite suites/starter --agent noisy --agent-arg failure_rate=0.3 --trials 3 --out runs/demo --run-id candidate --quiet
+
+run          candidate
+suite        starter (36 tasks x 3 trials)
+agent        noisy-0.3
+trials       108/108 completed, 69 passed, 0 errored
+success      63.9% [54.5, 72.3]
+cost/success $0.0000
+steps/task   3.43
+tool errors  3.2% [1.9, 5.6]
+latency      p50 58 ms, p90 147 ms
+  data_analysis            77.8% [61.9, 88.3]
+  file_manipulation        50.0% [34.5, 65.5]
+  multi_tool               63.9% [47.6, 77.5]
+failures     context_overflow=8, budget_exhaustion=6, loop=5, wrong_tool=4, bad_arguments=4, premature_stop=8, incorrect_result=4
+run dir      runs/demo/candidate
+
+$ uv run evals diff runs/demo/baseline runs/demo/candidate
+# Run comparison: `baseline` -> `candidate`
+
+Baseline (A): `baseline` (agent `oracle`). Candidate (B): `candidate` (agent `noisy-0.3`). Tasks compared: 36.
+
+Run B is 36.1 points lower in success rate (95% interval [-44.4, -27.8] points, paired bootstrap over tasks). The interval excludes zero, so the change is unlikely to be noise at this sample size. Majority-vote flips: 11 pass to fail, 0 fail to pass (exact McNemar p = 0.000977).
+
+## Metric deltas (B minus A)
+
+| Metric | A | B | Delta [95% interval] | Significant |
+| --- | --- | --- | --- | --- |
+| success_rate | 100.0% | 63.9% | -36.11 pts [-44.44, -27.75] | yes |
+| score | 100.0% | 66.7% | -33.28 pts [-41.52, -25.29] | yes |
+| steps_per_task | 1.83 | 3.43 | +1.59 [+0.52, +2.85] | yes |
+| cost_usd_per_trial | $0.0000 | $0.0000 | +0.00 [+0.00, +0.00] | no |
+| latency_ms | 166.47 | 110.37 | -56.10 [-99.61, -8.14] | yes |
+| tool_error_rate | 0.0% | 3.2% | +3.24 pts [+0.89, +5.58] | yes |
+| cost_per_success_usd | $0.0000 | $0.0000 | +0.00 | n/a |
+
+## Pass to fail (regressions): 11
+
+| Task | Category | A passed | B passed |
+| --- | --- | --- | --- |
+| da-07-join-spend | data_analysis | 3/3 | 1/3 |
+| fm-02-merge-sorted | file_manipulation | 3/3 | 1/3 |
+| fm-04-https-rewrite | file_manipulation | 3/3 | 1/3 |
+| fm-05-sort-inbox | file_manipulation | 3/3 | 1/3 |
+| fm-06-line-counts | file_manipulation | 3/3 | 1/3 |
+| fm-08-dedupe-lines | file_manipulation | 3/3 | 1/3 |
+| fm-09-split-jsonl | file_manipulation | 3/3 | 1/3 |
+| fm-12-fill-template | file_manipulation | 3/3 | 1/3 |
+| mt-05-log-triage | multi_tool | 3/3 | 0/3 |
+| mt-09-install-order | multi_tool | 3/3 | 1/3 |
+| mt-11-migrate-schema | multi_tool | 3/3 | 1/3 |
+
+## Fail to pass (fixes): 0
+
+None.
+
+## Pass rate changed without a flip: 16
+
+| Task | Category | A passed | B passed |
+| --- | --- | --- | --- |
+| da-04-latency-stats | data_analysis | 3/3 | 2/3 |
+| da-05-order-status | data_analysis | 3/3 | 2/3 |
+| da-06-weekday-counts | data_analysis | 3/3 | 2/3 |
+| da-08-outliers | data_analysis | 3/3 | 2/3 |
+| da-10-word-frequency | data_analysis | 3/3 | 2/3 |
+| da-12-largest-increase | data_analysis | 3/3 | 2/3 |
+| fm-01-rename-extension | file_manipulation | 3/3 | 2/3 |
+| fm-03-ini-to-json | file_manipulation | 3/3 | 2/3 |
+| fm-07-csv-reorder | file_manipulation | 3/3 | 2/3 |
+| fm-10-checksum-manifest | file_manipulation | 3/3 | 2/3 |
+| mt-02-implement-slugify | multi_tool | 3/3 | 2/3 |
+| mt-03-config-driven-report | multi_tool | 3/3 | 2/3 |
+| mt-04-csv-to-sqlite | multi_tool | 3/3 | 2/3 |
+| mt-06-rename-function | multi_tool | 3/3 | 2/3 |
+| mt-10-add-cli-flag | multi_tool | 3/3 | 2/3 |
+| mt-12-reconcile | multi_tool | 3/3 | 2/3 |
+
+$ uv run evals gate --baseline runs/demo/baseline --candidate runs/demo/candidate --max-drop 0.05
+gate: FAIL
+baseline  baseline: 100.0%
+candidate candidate: 63.9%
+drop      +36.1 points (95% interval +27.8 to +44.4 points), allowed 5.0
+reason    drop of 36.1 points exceeds the allowed 5.0
+(exit status 1)
+
+$ uv run evals run --suite examples/suite --agent examples/adapter.py:ShoutAgent --out runs/demo --run-id adapter
+[1] FAIL  reverse-file  trial 0  0 ms  incorrect_result
+[2] PASS  shout-answer  trial 0  1 ms
+[3] PASS  shout-file  trial 0  0 ms
+[4] FAIL  reverse-file  trial 1  0 ms  incorrect_result
+[5] PASS  shout-answer  trial 1  1 ms
+[6] PASS  shout-file  trial 1  1 ms
+[7] FAIL  reverse-file  trial 2  1 ms  incorrect_result
+[8] PASS  shout-answer  trial 2  0 ms
+[9] PASS  shout-file  trial 2  0 ms
+
+run          adapter
+suite        adapter-example (3 tasks x 3 trials)
+agent        shout
+trials       9/9 completed, 6 passed, 0 errored
+success      66.7% [35.4, 87.9]
+cost/success $0.0000
+steps/task   1.00
+tool errors  0.0% [0.0, 29.9]
+latency      p50 0 ms, p90 1 ms
+  transform                66.7% [35.4, 87.9]
+failures     incorrect_result=3
+run dir      runs/demo/adapter

@@ -1,0 +1,97 @@
+{
+  "run_id": "noisy-0.5",
+  "suite": "starter",
+  "agent": "noisy-0.5",
+  "model": null,
+  "trials": 5,
+  "tasks": 36,
+  "metrics": {
+    "success_rate": {
+      "mean": 0.4666666666666667,
+      "ci_low": 0.3952442370996734,
+      "ci_high": 0.5394821294284341,
+      "n": 180
+    },
+    "cost_per_success_usd": {
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n": 84
+    },
+    "steps_per_task": {
+      "mean": 3.9055555555555554,
+      "ci_low": 3.061111111111111,
+      "ci_high": 4.85,
+      "n": 180
+    },
+    "tool_error_rate": {
+      "mean": 0.04551920341394026,
+      "ci_low": 0.032425664554264017,
+      "ci_high": 0.0635526598268241,
+      "n": 703
+    },
+    "latency_ms": {
+      "p50": 142.84124947153032,
+      "p90": 648.9722207945297,
+      "p99": 5855.713337026537
+    }
+  },
+  "extra_metrics": {},
+  "by_category": {
+    "data_analysis": {
+      "success_rate": {
+        "mean": 0.5333333333333333,
+        "ci_low": 0.4089342702715789,
+        "ci_high": 0.6537209395856151,
+        "n": 60
+      }
+    },
+    "file_manipulation": {
+      "success_rate": {
+        "mean": 0.4,
+        "ci_low": 0.2856949053488255,
+        "ci_high": 0.5263394650795924,
+        "n": 60
+      }
+    },
+    "multi_tool": {
+      "success_rate": {
+        "mean": 0.4666666666666667,
+        "ci_low": 0.34627906041438494,
+        "ci_high": 0.5910657297284211,
+        "n": 60
+      }
+    }
+  },
+  "counts": {
+    "expected": 180,
+    "completed": 180,
+    "passed": 84,
+    "failed": 96,
+    "errored": 0
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "cost_usd": 0.0
+  },
+  "failure_taxonomy": {
+    "context_overflow": 15,
+    "budget_exhaustion": 13,
+    "loop": 11,
+    "wrong_tool": 8,
+    "bad_arguments": 12,
+    "premature_stop": 22,
+    "incorrect_result": 15
+  },
+  "stop_reasons": {
+    "completed": 141,
+    "max_steps": 24,
+    "max_tokens": 15
+  },
+  "unpriced_models": [],
+  "seed": 0,
+  "harness_version": "0.1.0"
+}

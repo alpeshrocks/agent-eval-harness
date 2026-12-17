@@ -1,0 +1,5 @@
+gate: FAIL
+baseline  oracle: 100.0%
+candidate noisy-0.1: 91.7%
+drop      +8.3 points (95% interval +5.0 to +12.2 points), allowed 5.0
+reason    drop of 8.3 points exceeds the allowed 5.0

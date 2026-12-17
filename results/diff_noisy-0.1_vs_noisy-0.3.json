@@ -1,0 +1,321 @@
+{
+  "run_a": "noisy-0.1",
+  "run_b": "noisy-0.3",
+  "agent_a": "noisy-0.1",
+  "agent_b": "noisy-0.3",
+  "tasks_compared": 36,
+  "only_in_a": [],
+  "only_in_b": [],
+  "pass_to_fail": [
+    {
+      "task_id": "fm-02-merge-sorted",
+      "category": "file_manipulation",
+      "passes_a": 4,
+      "trials_a": 5,
+      "passes_b": 2,
+      "trials_b": 5
+    },
+    {
+      "task_id": "fm-04-https-rewrite",
+      "category": "file_manipulation",
+      "passes_a": 5,
+      "trials_a": 5,
+      "passes_b": 2,
+      "trials_b": 5
+    },
+    {
+      "task_id": "fm-05-sort-inbox",
+      "category": "file_manipulation",
+      "passes_a": 4,
+      "trials_a": 5,
+      "passes_b": 2,
+      "trials_b": 5
+    },
+    {
+      "task_id": "mt-05-log-triage",
+      "category": "multi_tool",
+      "passes_a": 3,
+      "trials_a": 5,
+      "passes_b": 2,
+      "trials_b": 5
+    },
+    {
+      "task_id": "mt-11-migrate-schema",
+      "category": "multi_tool",
+      "passes_a": 4,
+      "trials_a": 5,
+      "passes_b": 2,
+      "trials_b": 5
+    }
+  ],
+  "fail_to_pass": [],
+  "changed": [
+    {
+      "task_id": "da-01-revenue-total",
+      "category": "data_analysis",
+      "passes_a": 5,
+      "trials_a": 5,
+      "passes_b": 4,
+      "trials_b": 5
+    },
+    {
+      "task_id": "da-03-top-products",
+      "category": "data_analysis",
+      "passes_a": 5,
+      "trials_a": 5,
+      "passes_b": 4,
+      "trials_b": 5
+    },
+    {
+      "task_id": "da-04-latency-stats",
+      "category": "data_analysis",
+      "passes_a": 5,
+      "trials_a": 5,
+      "passes_b": 4,
+      "trials_b": 5
+    },
+    {
+      "task_id": "da-05-order-status",
+      "category": "data_analysis",
+      "passes_a": 5,
+      "trials_a": 5,
+      "passes_b": 4,
+      "trials_b": 5
+    },
+    {
+      "task_id": "da-06-weekday-counts",
+      "category": "data_analysis",
+      "passes_a": 5,
+      "trials_a": 5,
+      "passes_b": 3,
+      "trials_b": 5
+    },
+    {
+      "task_id": "da-07-join-spend",
+      "category": "data_analysis",
+      "passes_a": 5,
+      "trials_a": 5,
+      "passes_b": 3,
+      "trials_b": 5
+    },
+    {
+      "task_id": "da-08-outliers",
+      "category": "data_analysis",
+      "passes_a": 5,
+      "trials_a": 5,
+      "passes_b": 4,
+      "trials_b": 5
+    },
+    {
+      "task_id": "da-10-word-frequency",
+      "category": "data_analysis",
+      "passes_a": 4,
+      "trials_a": 5,
+      "passes_b": 3,
+      "trials_b": 5
+    },
+    {
+      "task_id": "da-11-moving-average",
+      "category": "data_analysis",
+      "passes_a": 5,
+      "trials_a": 5,
+      "passes_b": 4,
+      "trials_b": 5
+    },
+    {
+      "task_id": "da-12-largest-increase",
+      "category": "data_analysis",
+      "passes_a": 5,
+      "trials_a": 5,
+      "passes_b": 3,
+      "trials_b": 5
+    },
+    {
+      "task_id": "fm-03-ini-to-json",
+      "category": "file_manipulation",
+      "passes_a": 4,
+      "trials_a": 5,
+      "passes_b": 3,
+      "trials_b": 5
+    },
+    {
+      "task_id": "fm-06-line-counts",
+      "category": "file_manipulation",
+      "passes_a": 4,
+      "trials_a": 5,
+      "passes_b": 3,
+      "trials_b": 5
+    },
+    {
+      "task_id": "fm-07-csv-reorder",
+      "category": "file_manipulation",
+      "passes_a": 5,
+      "trials_a": 5,
+      "passes_b": 4,
+      "trials_b": 5
+    },
+    {
+      "task_id": "fm-08-dedupe-lines",
+      "category": "file_manipulation",
+      "passes_a": 5,
+      "trials_a": 5,
+      "passes_b": 3,
+      "trials_b": 5
+    },
+    {
+      "task_id": "fm-09-split-jsonl",
+      "category": "file_manipulation",
+      "passes_a": 5,
+      "trials_a": 5,
+      "passes_b": 3,
+      "trials_b": 5
+    },
+    {
+      "task_id": "fm-10-checksum-manifest",
+      "category": "file_manipulation",
+      "passes_a": 5,
+      "trials_a": 5,
+      "passes_b": 4,
+      "trials_b": 5
+    },
+    {
+      "task_id": "fm-12-fill-template",
+      "category": "file_manipulation",
+      "passes_a": 4,
+      "trials_a": 5,
+      "passes_b": 3,
+      "trials_b": 5
+    },
+    {
+      "task_id": "mt-01-fix-failing-test",
+      "category": "multi_tool",
+      "passes_a": 5,
+      "trials_a": 5,
+      "passes_b": 4,
+      "trials_b": 5
+    },
+    {
+      "task_id": "mt-02-implement-slugify",
+      "category": "multi_tool",
+      "passes_a": 5,
+      "trials_a": 5,
+      "passes_b": 3,
+      "trials_b": 5
+    },
+    {
+      "task_id": "mt-03-config-driven-report",
+      "category": "multi_tool",
+      "passes_a": 5,
+      "trials_a": 5,
+      "passes_b": 4,
+      "trials_b": 5
+    },
+    {
+      "task_id": "mt-04-csv-to-sqlite",
+      "category": "multi_tool",
+      "passes_a": 5,
+      "trials_a": 5,
+      "passes_b": 4,
+      "trials_b": 5
+    },
+    {
+      "task_id": "mt-06-rename-function",
+      "category": "multi_tool",
+      "passes_a": 4,
+      "trials_a": 5,
+      "passes_b": 3,
+      "trials_b": 5
+    },
+    {
+      "task_id": "mt-08-validate-and-quarantine",
+      "category": "multi_tool",
+      "passes_a": 5,
+      "trials_a": 5,
+      "passes_b": 4,
+      "trials_b": 5
+    },
+    {
+      "task_id": "mt-09-install-order",
+      "category": "multi_tool",
+      "passes_a": 4,
+      "trials_a": 5,
+      "passes_b": 3,
+      "trials_b": 5
+    },
+    {
+      "task_id": "mt-10-add-cli-flag",
+      "category": "multi_tool",
+      "passes_a": 4,
+      "trials_a": 5,
+      "passes_b": 3,
+      "trials_b": 5
+    }
+  ],
+  "metrics": [
+    {
+      "name": "success_rate",
+      "a": 0.9166666666666666,
+      "b": 0.6888888888888889,
+      "delta": -0.22777777777777775,
+      "ci_low": -0.2723611111111111,
+      "ci_high": -0.18333333333333332,
+      "method": "paired_bootstrap"
+    },
+    {
+      "name": "score",
+      "a": 0.9249537037037037,
+      "b": 0.7164351851851852,
+      "delta": -0.20851851851851852,
+      "ci_low": -0.25204166666666666,
+      "ci_high": -0.16147685185185184,
+      "method": "paired_bootstrap"
+    },
+    {
+      "name": "steps_per_task",
+      "a": 2.272222222222222,
+      "b": 3.0055555555555555,
+      "delta": 0.7333333333333333,
+      "ci_low": 0.11666666666666667,
+      "ci_high": 1.461111111111111,
+      "method": "paired_bootstrap"
+    },
+    {
+      "name": "cost_usd_per_trial",
+      "a": 0.0,
+      "b": 0.0,
+      "delta": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "method": "paired_bootstrap"
+    },
+    {
+      "name": "latency_ms",
+      "a": 481.8727111026722,
+      "b": 521.550243710711,
+      "delta": 39.677532608038746,
+      "ci_low": -77.12387634187405,
+      "ci_high": 175.3486302971012,
+      "method": "paired_bootstrap"
+    },
+    {
+      "name": "tool_error_rate",
+      "a": 0.007334963325183374,
+      "b": 0.031423290203327174,
+      "delta": 0.0240883268781438,
+      "ci_low": 0.005830225601744659,
+      "ci_high": 0.043036788785199356,
+      "method": "newcombe"
+    },
+    {
+      "name": "cost_per_success_usd",
+      "a": 0.0,
+      "b": 0.0,
+      "delta": 0.0,
+      "ci_low": null,
+      "ci_high": null,
+      "method": "point"
+    }
+  ],
+  "mcnemar_p": 0.0625,
+  "significance_note": "Run B is 22.8 points lower in success rate (95% interval [-27.2, -18.3] points, paired bootstrap over tasks). The interval excludes zero, so the change is unlikely to be noise at this sample size. Majority-vote flips: 5 pass to fail, 0 fail to pass (exact McNemar p = 0.0625)."
+}

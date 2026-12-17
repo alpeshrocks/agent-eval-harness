@@ -1,0 +1,97 @@
+{
+  "run_id": "noisy-0.1",
+  "suite": "starter",
+  "agent": "noisy-0.1",
+  "model": null,
+  "trials": 5,
+  "tasks": 36,
+  "metrics": {
+    "success_rate": {
+      "mean": 0.9166666666666666,
+      "ci_low": 0.867070280480355,
+      "ci_high": 0.9488501379183008,
+      "n": 180
+    },
+    "cost_per_success_usd": {
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n": 165
+    },
+    "steps_per_task": {
+      "mean": 2.272222222222222,
+      "ci_low": 1.8444444444444446,
+      "ci_high": 2.755694444444445,
+      "n": 180
+    },
+    "tool_error_rate": {
+      "mean": 0.007334963325183374,
+      "ci_low": 0.0024976218303357015,
+      "ci_high": 0.021340727275412617,
+      "n": 409
+    },
+    "latency_ms": {
+      "p50": 379.72208351129666,
+      "p90": 737.212174711749,
+      "p99": 4684.222246950384
+    }
+  },
+  "extra_metrics": {},
+  "by_category": {
+    "data_analysis": {
+      "success_rate": {
+        "mean": 0.9833333333333333,
+        "ci_low": 0.9114487027240993,
+        "ci_high": 0.9970518402052136,
+        "n": 60
+      }
+    },
+    "file_manipulation": {
+      "success_rate": {
+        "mean": 0.8833333333333333,
+        "ci_low": 0.7782121197582914,
+        "ci_high": 0.9423227935994396,
+        "n": 60
+      }
+    },
+    "multi_tool": {
+      "success_rate": {
+        "mean": 0.8833333333333333,
+        "ci_low": 0.7782121197582914,
+        "ci_high": 0.9423227935994396,
+        "n": 60
+      }
+    }
+  },
+  "counts": {
+    "expected": 180,
+    "completed": 180,
+    "passed": 165,
+    "failed": 15,
+    "errored": 0
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "cost_usd": 0.0
+  },
+  "failure_taxonomy": {
+    "context_overflow": 4,
+    "budget_exhaustion": 3,
+    "loop": 2,
+    "wrong_tool": 1,
+    "bad_arguments": 1,
+    "premature_stop": 1,
+    "incorrect_result": 3
+  },
+  "stop_reasons": {
+    "completed": 171,
+    "max_steps": 5,
+    "max_tokens": 4
+  },
+  "unpriced_models": [],
+  "seed": 0,
+  "harness_version": "0.1.0"
+}

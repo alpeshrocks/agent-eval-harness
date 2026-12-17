@@ -1,0 +1,87 @@
+{
+  "run_id": "oracle",
+  "suite": "starter",
+  "agent": "oracle",
+  "model": null,
+  "trials": 5,
+  "tasks": 36,
+  "metrics": {
+    "success_rate": {
+      "mean": 1.0,
+      "ci_low": 0.9791045020783868,
+      "ci_high": 1.0,
+      "n": 180
+    },
+    "cost_per_success_usd": {
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n": 180
+    },
+    "steps_per_task": {
+      "mean": 1.8333333333333333,
+      "ci_low": 1.6944444444444444,
+      "ci_high": 1.9666666666666666,
+      "n": 180
+    },
+    "tool_error_rate": {
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.011506835712569085,
+      "n": 330
+    },
+    "latency_ms": {
+      "p50": 471.61091651651077,
+      "p90": 1312.8732374694664,
+      "p99": 1706.635723132058
+    }
+  },
+  "extra_metrics": {},
+  "by_category": {
+    "data_analysis": {
+      "success_rate": {
+        "mean": 1.0,
+        "ci_low": 0.93982814785791,
+        "ci_high": 1.0,
+        "n": 60
+      }
+    },
+    "file_manipulation": {
+      "success_rate": {
+        "mean": 1.0,
+        "ci_low": 0.93982814785791,
+        "ci_high": 1.0,
+        "n": 60
+      }
+    },
+    "multi_tool": {
+      "success_rate": {
+        "mean": 1.0,
+        "ci_low": 0.93982814785791,
+        "ci_high": 1.0,
+        "n": 60
+      }
+    }
+  },
+  "counts": {
+    "expected": 180,
+    "completed": 180,
+    "passed": 180,
+    "failed": 0,
+    "errored": 0
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "cost_usd": 0.0
+  },
+  "failure_taxonomy": {},
+  "stop_reasons": {
+    "completed": 180
+  },
+  "unpriced_models": [],
+  "seed": 0,
+  "harness_version": "0.1.0"
+}

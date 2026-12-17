@@ -1,0 +1,7 @@
+harness: agent-eval-harness 0.1.0
+python: 3.12.11
+platform: Darwin 25.6.0 arm64
+processor: arm
+pydantic: 2.14.4
+agents: built-in reference agents (oracle, noop, noisy); no model was called
+suite: suites/starter, 36 tasks, 5 trials, seed 0, 4 workers, local environments

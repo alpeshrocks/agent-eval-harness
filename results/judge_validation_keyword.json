@@ -1,0 +1,50 @@
+{
+  "samples": 24,
+  "kappa": 0.5833333333333333,
+  "agreement": 0.7916666666666666,
+  "true_positive": 9,
+  "false_positive": 3,
+  "false_negative": 2,
+  "true_negative": 10,
+  "judge": "keyword-judge",
+  "judge_model": "keyword-judge",
+  "prompt_version": "rubric-judge-v1",
+  "pass_threshold": 0.75,
+  "disagreements": [
+    {
+      "id": "incident-2",
+      "human_pass": true,
+      "judge_pass": false,
+      "judge_score": 0.0,
+      "note": "correct but paraphrased throughout"
+    },
+    {
+      "id": "incident-4",
+      "human_pass": false,
+      "judge_pass": true,
+      "judge_score": 1.0,
+      "note": "keywords only, no content"
+    },
+    {
+      "id": "incident-5",
+      "human_pass": false,
+      "judge_pass": true,
+      "judge_score": 0.75,
+      "note": "names the wrong root cause"
+    },
+    {
+      "id": "review-6",
+      "human_pass": false,
+      "judge_pass": true,
+      "judge_score": 1.0,
+      "note": "mentions every term but denies each problem"
+    },
+    {
+      "id": "sales-6",
+      "human_pass": true,
+      "judge_pass": false,
+      "judge_score": 0.0,
+      "note": "correct but paraphrased throughout"
+    }
+  ]
+}
