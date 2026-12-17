@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+.env
+/runs/
+.DS_Store
+.coverage
+htmlcov/
+
+# Local build-coordination marker, not part of the published tree
+.contract-ready

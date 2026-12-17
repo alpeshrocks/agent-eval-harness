@@ -1,0 +1,119 @@
+# Reusable regression gate. Call it from another workflow:
+#
+#   jobs:
+#     gate:
+#       uses: ./.github/workflows/eval-gate.yml        # or OWNER/REPO/.github/workflows/eval-gate.yml@REF
+#       with:
+#         suite: evals/suite
+#         agent: evals.adapter:make_agent
+#         max-drop: "0.05"
+#       secrets: inherit
+#
+# It evaluates the agent at the baseline ref and at the candidate ref on the same
+# suite, trials and seed, then fails the job when the task success rate dropped by
+# more than `max-drop`. The comparison is written to the job summary.
+name: eval-gate
+
+on:
+  workflow_call:
+    inputs:
+      suite:
+        description: Suite directory, relative to the repository root.
+        required: true
+        type: string
+      agent:
+        description: Agent specification (package.module:factory, path/file.py:factory or a built-in name).
+        required: true
+        type: string
+      max-drop:
+        description: Largest tolerated absolute drop in success rate (0.05 is five points).
+        type: string
+        default: "0.05"
+      baseline-ref:
+        description: Git ref evaluated as the baseline. Defaults to the pull request base, then main.
+        type: string
+        default: ""
+      trials:
+        description: Trials per task.
+        type: string
+        default: "3"
+      seed:
+        description: Run seed, shared by both runs.
+        type: string
+        default: "0"
+      workers:
+        description: Concurrent trials.
+        type: string
+        default: "4"
+      significant-only:
+        description: Fail only when the drop is also statistically distinguishable from zero.
+        type: boolean
+        default: false
+      install-command:
+        description: Command that installs the project and the harness in each checkout.
+        type: string
+        default: uv sync --all-extras
+    secrets:
+      ANTHROPIC_API_KEY:
+        required: false
+      OPENAI_API_KEY:
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      # Inputs reach the shell through the environment, never by interpolation into a script.
+      EVAL_SUITE: ${{ inputs.suite }}
+      EVAL_AGENT: ${{ inputs.agent }}
+      EVAL_TRIALS: ${{ inputs.trials }}
+      EVAL_SEED: ${{ inputs.seed }}
+      EVAL_WORKERS: ${{ inputs.workers }}
+      EVAL_MAX_DROP: ${{ inputs.max-drop }}
+      EVAL_INSTALL: ${{ inputs.install-command }}
+      EVAL_SIGNIFICANT_ONLY: ${{ inputs.significant-only }}
+      RUNS: ${{ github.workspace }}/eval-runs
+    steps:
+      - name: Check out candidate
+        uses: actions/checkout@v4
+        with:
+          path: candidate
+      - name: Check out baseline
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.baseline-ref || github.base_ref || 'main' }}
+          path: baseline
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Evaluate baseline
+        working-directory: baseline
+        run: |
+          sh -c "$EVAL_INSTALL"
+          uv run evals run --suite "$EVAL_SUITE" --agent "$EVAL_AGENT" --trials "$EVAL_TRIALS" \
+            --seed "$EVAL_SEED" --workers "$EVAL_WORKERS" --out "$RUNS" --run-id baseline --quiet
+      - name: Evaluate candidate
+        working-directory: candidate
+        run: |
+          sh -c "$EVAL_INSTALL"
+          uv run evals run --suite "$EVAL_SUITE" --agent "$EVAL_AGENT" --trials "$EVAL_TRIALS" \
+            --seed "$EVAL_SEED" --workers "$EVAL_WORKERS" --out "$RUNS" --run-id candidate --quiet
+      - name: Gate
+        working-directory: candidate
+        run: |
+          set -- --baseline "$RUNS/baseline" --candidate "$RUNS/candidate" --max-drop "$EVAL_MAX_DROP"
+          if [ "$EVAL_SIGNIFICANT_ONLY" = "true" ]; then set -- "$@" --significant-only; fi
+          uv run evals gate "$@"
+      - name: Upload run directories
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-runs
+          path: eval-runs
+          if-no-files-found: ignore
