@@ -1,0 +1,14 @@
+id: shout-file
+category: transform
+instruction: Write the content of `input.txt`, in upper case, to `output.txt`.
+environment:
+  files:
+    input.txt: |
+      quiet please
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: file_equals
+      path: output.txt
+      expected: QUIET PLEASE

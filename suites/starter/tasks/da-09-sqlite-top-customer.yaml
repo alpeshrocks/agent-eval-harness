@@ -1,0 +1,49 @@
+id: da-09-sqlite-top-customer
+category: data_analysis
+instruction: |
+  The SQLite database `shop.db` has the tables `customers(id, name)` and
+  `orders(id, customer_id, amount)`. Find the customer with the highest total order amount and
+  write that customer's name, and nothing else, to `answer.txt`.
+environment:
+  files:
+    setup_db.py: |
+      import sqlite3
+
+      connection = sqlite3.connect("shop.db")
+      connection.executescript(
+          """
+          CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+          CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL, amount REAL NOT NULL);
+          INSERT INTO customers VALUES (1, 'Okafor'), (2, 'Lindqvist'), (3, 'Haddad');
+          INSERT INTO orders VALUES
+              (1, 1, 120.0), (2, 2, 80.0), (3, 1, 45.5), (4, 3, 200.0), (5, 2, 130.0), (6, 3, 5.0);
+          """
+      )
+      connection.commit()
+      connection.close()
+  setup:
+  - - python
+    - setup_db.py
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: file_equals
+      path: answer.txt
+      expected: Lindqvist
+metadata:
+  difficulty: medium
+  solution:
+  - tool: run_python
+    arguments:
+      code: |
+        import sqlite3
+
+        connection = sqlite3.connect("shop.db")
+        name = connection.execute(
+            "SELECT c.name FROM customers c JOIN orders o ON o.customer_id = c.id "
+            "GROUP BY c.id ORDER BY SUM(o.amount) DESC LIMIT 1"
+        ).fetchone()[0]
+        connection.close()
+        with open("answer.txt", "w") as handle:
+            handle.write(name + "\n")

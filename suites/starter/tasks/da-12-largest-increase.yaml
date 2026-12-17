@@ -1,0 +1,43 @@
+id: da-12-largest-increase
+category: data_analysis
+instruction: |
+  `monthly.json` maps month names, in calendar order, to revenue. Find the month with the largest
+  percentage increase in revenue over the month before it. Write `growth.json` with the keys
+  `month` (the month name) and `percent` (the increase as a percentage, a number). Then reply with
+  the month name only as your final answer.
+environment:
+  files:
+    monthly.json: |
+      {"January": 1000, "February": 1100, "March": 1485, "April": 1500, "May": 1200, "June": 1560}
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: json_equals
+      path: growth.json
+      expected:
+        month: March
+        percent: 35.0
+      tolerance: 1.0e-06
+    - type: output_matches
+      pattern: ^\s*March\.?\s*$
+      case_sensitive: false
+metadata:
+  difficulty: medium
+  solution:
+  - tool: run_python
+    arguments:
+      code: |
+        import json
+
+        with open("monthly.json") as handle:
+            revenue = list(json.load(handle).items())
+        changes = [
+            (name, (value - previous) / previous * 100)
+            for (_, previous), (name, value) in zip(revenue, revenue[1:])
+        ]
+        month, percent = max(changes, key=lambda item: item[1])
+        with open("growth.json", "w") as handle:
+            json.dump({"month": month, "percent": percent}, handle)
+        print(month)
+  - final_output: March

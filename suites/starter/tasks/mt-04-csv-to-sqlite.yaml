@@ -1,0 +1,75 @@
+id: mt-04-csv-to-sqlite
+category: multi_tool
+instruction: |
+  Load `inventory.csv` into a new SQLite database `inventory.db` with one table
+  `items(sku TEXT PRIMARY KEY, name TEXT, qty INTEGER)`. Skip every row whose `qty` is not a
+  non-negative integer, and write the SKUs of the skipped rows to `skipped.txt`, one per line, in
+  the order they appear in the CSV.
+environment:
+  files:
+    inventory.csv: |
+      sku,name,qty
+      A100,Bolt M4,250
+      A101,Nut M4,abc
+      A102,Washer M4,400
+      A103,Bracket,-5
+      A104,Hinge,12
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: sqlite_query
+      database: inventory.db
+      query: SELECT COUNT(*) FROM items
+      expected: 3
+    - type: sqlite_query
+      database: inventory.db
+      query: SELECT SUM(qty) FROM items
+      expected: 662
+    - type: sqlite_query
+      database: inventory.db
+      query: SELECT name FROM items WHERE sku = 'A104'
+      expected: Hinge
+    - type: sqlite_query
+      database: inventory.db
+      query: SELECT sku FROM items ORDER BY sku
+      expected:
+      - A100
+      - A102
+      - A104
+    - type: file_equals
+      path: skipped.txt
+      expected: |-
+        A101
+        A103
+metadata:
+  difficulty: hard
+  solution:
+  - tool: read_file
+    arguments:
+      path: inventory.csv
+  - tool: run_python
+    arguments:
+      code: |
+        import csv
+        import sqlite3
+
+        connection = sqlite3.connect("inventory.db")
+        connection.execute("CREATE TABLE items (sku TEXT PRIMARY KEY, name TEXT, qty INTEGER)")
+        skipped = []
+        with open("inventory.csv", newline="") as handle:
+            for row in csv.DictReader(handle):
+                if row["qty"].isdigit():
+                    connection.execute("INSERT INTO items VALUES (?, ?, ?)", (row["sku"], row["name"], int(row["qty"])))
+                else:
+                    skipped.append(row["sku"])
+        connection.commit()
+        connection.close()
+        with open("skipped.txt", "w") as handle:
+            handle.write("\n".join(skipped) + "\n")
+  - tool: run_python
+    arguments:
+      code: |
+        import sqlite3
+
+        print(sqlite3.connect("inventory.db").execute("SELECT COUNT(*), SUM(qty) FROM items").fetchone())

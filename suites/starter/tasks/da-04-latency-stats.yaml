@@ -1,0 +1,49 @@
+id: da-04-latency-stats
+category: data_analysis
+instruction: |
+  `latency.txt` holds one request latency in milliseconds per line. Write `stats.json` with the
+  keys `count`, `min`, `max`, `mean` and `median`. The median of an even number of values is the
+  mean of the two middle values. Do not round.
+environment:
+  files:
+    latency.txt: |
+      120
+      95
+      310
+      150
+      105
+      98
+      220
+      101
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: json_equals
+      path: stats.json
+      expected:
+        count: 8
+        min: 95
+        max: 310
+        mean: 149.875
+        median: 112.5
+      tolerance: 1.0e-06
+metadata:
+  difficulty: medium
+  solution:
+  - tool: run_python
+    arguments:
+      code: |
+        import json
+        import statistics
+        from pathlib import Path
+
+        values = [int(line) for line in Path("latency.txt").read_text().split()]
+        stats = {
+            "count": len(values),
+            "min": min(values),
+            "max": max(values),
+            "mean": statistics.fmean(values),
+            "median": statistics.median(values),
+        }
+        Path("stats.json").write_text(json.dumps(stats))

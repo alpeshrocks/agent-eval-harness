@@ -1,0 +1,42 @@
+id: da-10-word-frequency
+category: data_analysis
+instruction: |
+  Count the words in `article.txt`. A word is a maximal run of letters; compare words without
+  regard to case and report them in lowercase. Write `top_words.json`: a JSON array of the five
+  most frequent words as `[word, count]` pairs, ordered by count descending and then by word
+  ascending for words with the same count.
+environment:
+  files:
+    article.txt: |
+      The quick brown fox jumps over the lazy dog. The dog barks; the fox runs. A quick fox is a clever fox.
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: json_equals
+      path: top_words.json
+      expected:
+      - - fox
+        - 4
+      - - the
+        - 4
+      - - a
+        - 2
+      - - dog
+        - 2
+      - - quick
+        - 2
+metadata:
+  difficulty: medium
+  solution:
+  - tool: run_python
+    arguments:
+      code: |
+        import json
+        import re
+        from collections import Counter
+        from pathlib import Path
+
+        words = re.findall(r"[a-z]+", Path("article.txt").read_text().lower())
+        ranked = sorted(Counter(words).items(), key=lambda item: (-item[1], item[0]))[:5]
+        Path("top_words.json").write_text(json.dumps(ranked))

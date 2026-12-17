@@ -1,0 +1,41 @@
+id: fm-10-checksum-manifest
+category: file_manipulation
+instruction: |
+  Write `manifest.txt` listing the SHA-256 checksum of every file in `assets/`. Use one line per
+  file in the format `<hex digest>  <file name>` (two spaces between the fields, file name
+  without the directory), sorted by file name.
+environment:
+  files:
+    assets/a.txt: |
+      alpha
+    assets/b.txt: |
+      bravo
+    assets/logo.svg: |
+      <svg></svg>
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: command_exits_zero
+      argv:
+      - python
+      - -c
+      - |
+        import hashlib, pathlib
+        want = '\n'.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}' for p in sorted(pathlib.Path('assets').iterdir()))
+        got = pathlib.Path('manifest.txt').read_text().strip()
+        assert got == want, got
+metadata:
+  difficulty: medium
+  solution:
+  - tool: run_python
+    arguments:
+      code: |
+        import hashlib
+        from pathlib import Path
+
+        lines = [
+            f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}"
+            for path in sorted(Path("assets").iterdir())
+        ]
+        Path("manifest.txt").write_text("\n".join(lines) + "\n")

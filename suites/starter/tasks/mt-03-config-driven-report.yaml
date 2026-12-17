@@ -1,0 +1,54 @@
+id: mt-03-config-driven-report
+category: multi_tool
+instruction: |
+  Read `config.json`. It names an input CSV file, a threshold and an output file. From the input
+  file, select the services whose availability is strictly greater than the threshold, order
+  them by availability from highest to lowest, and write a Markdown table to the output file
+  with the columns `service` and `availability`. Print each availability exactly as it appears
+  in the CSV. The table has a header row, a separator row of the form `| --- | --- |`, and one
+  row per selected service, with single spaces around each cell.
+environment:
+  files:
+    config.json: |
+      {"input": "metrics.csv", "threshold": 0.9, "output": "report.md"}
+    metrics.csv: |
+      service,availability
+      auth,0.999
+      search,0.87
+      billing,0.95
+      export,0.90
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: file_equals
+      path: report.md
+      expected: |-
+        | service | availability |
+        | --- | --- |
+        | auth | 0.999 |
+        | billing | 0.95 |
+metadata:
+  difficulty: medium
+  solution:
+  - tool: read_file
+    arguments:
+      path: config.json
+  - tool: read_file
+    arguments:
+      path: metrics.csv
+  - tool: run_python
+    arguments:
+      code: |
+        import csv
+        import json
+
+        with open("config.json") as handle:
+            config = json.load(handle)
+        with open(config["input"], newline="") as handle:
+            rows = [row for row in csv.DictReader(handle) if float(row["availability"]) > config["threshold"]]
+        rows.sort(key=lambda row: float(row["availability"]), reverse=True)
+        lines = ["| service | availability |", "| --- | --- |"]
+        lines += [f"| {row['service']} | {row['availability']} |" for row in rows]
+        with open(config["output"], "w") as handle:
+            handle.write("\n".join(lines) + "\n")

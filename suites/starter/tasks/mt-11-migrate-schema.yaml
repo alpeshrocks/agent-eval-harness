@@ -1,0 +1,70 @@
+id: mt-11-migrate-schema
+category: multi_tool
+instruction: |
+  The SQLite database `app.db` has a table `users(id, fullname)`. Migrate it in place: add the
+  TEXT columns `first_name` and `last_name` and fill them for every row. `first_name` is the part
+  of `fullname` before the first space; `last_name` is everything after the first space, or an
+  empty string when there is no space. Keep the `fullname` column and all rows.
+environment:
+  files:
+    make_db.py: |
+      import sqlite3
+
+      connection = sqlite3.connect("app.db")
+      connection.executescript(
+          """
+          CREATE TABLE users (id INTEGER PRIMARY KEY, fullname TEXT NOT NULL);
+          INSERT INTO users VALUES (1, 'Amara Nwosu'), (2, 'Kenji Watanabe'), (3, 'Sofia De Luca'), (4, 'Cher');
+          """
+      )
+      connection.commit()
+      connection.close()
+  setup:
+  - - python
+    - make_db.py
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: sqlite_query
+      database: app.db
+      query: SELECT first_name, last_name FROM users ORDER BY id
+      expected:
+      - - Amara
+        - Nwosu
+      - - Kenji
+        - Watanabe
+      - - Sofia
+        - De Luca
+      - - Cher
+        - ''
+    - type: sqlite_query
+      database: app.db
+      query: SELECT COUNT(*) FROM users
+      expected: 4
+    - type: sqlite_query
+      database: app.db
+      query: SELECT fullname FROM users WHERE id = 3
+      expected: Sofia De Luca
+metadata:
+  difficulty: hard
+  solution:
+  - tool: run_python
+    arguments:
+      code: |
+        import sqlite3
+
+        print(sqlite3.connect("app.db").execute("SELECT sql FROM sqlite_master WHERE name = 'users'").fetchone()[0])
+  - tool: run_python
+    arguments:
+      code: |
+        import sqlite3
+
+        connection = sqlite3.connect("app.db")
+        connection.execute("ALTER TABLE users ADD COLUMN first_name TEXT")
+        connection.execute("ALTER TABLE users ADD COLUMN last_name TEXT")
+        for user_id, fullname in connection.execute("SELECT id, fullname FROM users").fetchall():
+            first, _, last = fullname.partition(" ")
+            connection.execute("UPDATE users SET first_name = ?, last_name = ? WHERE id = ?", (first, last, user_id))
+        connection.commit()
+        connection.close()

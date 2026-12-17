@@ -1,0 +1,10 @@
+name: starter
+description: >-
+  36 hand-written tasks in three categories (file manipulation, data analysis, multi-tool
+  workflows). Every task has a programmatic grader and a scripted reference solution under
+  metadata.solution, which the oracle agent replays.
+budget:
+  max_steps: 20
+  max_tokens: 150000
+  max_seconds: 120
+trials: 5

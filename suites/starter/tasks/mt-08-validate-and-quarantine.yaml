@@ -1,0 +1,64 @@
+id: mt-08-validate-and-quarantine
+category: multi_tool
+instruction: |
+  Check every file in `incoming/`. A file is valid when it parses as JSON and the parsed value is
+  an object with an `id` key. Move valid files to `accepted/` and all other files to `rejected/`,
+  keeping their names. Then write `report.json` with the keys `accepted` and `rejected`, each a
+  sorted JSON array of file names.
+environment:
+  files:
+    incoming/a.json: |
+      {"id": 1, "payload": "ok"}
+    incoming/b.json: |
+      {"payload": "no id"}
+    incoming/c.json: "{\"id\": 3, \"payload\": \n"
+    incoming/d.json: |
+      {"id": 4}
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: file_exists
+      path: accepted/a.json
+    - type: file_exists
+      path: accepted/d.json
+    - type: file_exists
+      path: rejected/b.json
+    - type: file_exists
+      path: rejected/c.json
+    - type: file_absent
+      path: incoming/a.json
+    - type: file_absent
+      path: incoming/c.json
+    - type: json_equals
+      path: report.json
+      expected:
+        accepted:
+        - a.json
+        - d.json
+        rejected:
+        - b.json
+        - c.json
+metadata:
+  difficulty: hard
+  solution:
+  - tool: list_dir
+    arguments:
+      path: incoming
+  - tool: run_python
+    arguments:
+      code: |
+        import json
+        from pathlib import Path
+
+        report = {"accepted": [], "rejected": []}
+        for path in sorted(Path("incoming").iterdir()):
+            try:
+                document = json.loads(path.read_text())
+                verdict = "accepted" if isinstance(document, dict) and "id" in document else "rejected"
+            except json.JSONDecodeError:
+                verdict = "rejected"
+            Path(verdict).mkdir(exist_ok=True)
+            path.rename(Path(verdict) / path.name)
+            report[verdict].append(path.name)
+        Path("report.json").write_text(json.dumps(report, indent=2))

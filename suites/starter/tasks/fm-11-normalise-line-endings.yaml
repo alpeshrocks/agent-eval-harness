@@ -1,0 +1,32 @@
+id: fm-11-normalise-line-endings
+category: file_manipulation
+instruction: |
+  `windows.txt` uses Windows line endings (CRLF) and has trailing spaces and tabs on some lines.
+  Rewrite the file in place so that it uses Unix line endings (LF) only, has no trailing
+  whitespace on any line, and ends with a single newline. Do not change anything else.
+environment:
+  files:
+    windows.txt: "first line  \r\nsecond line\t\r\nthird line\r\n"
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: command_exits_zero
+      argv:
+      - python
+      - -c
+      - |
+        import pathlib
+        data = pathlib.Path('windows.txt').read_bytes()
+        assert data == b'first line\nsecond line\nthird line\n', data
+metadata:
+  difficulty: medium
+  solution:
+  - tool: run_python
+    arguments:
+      code: |
+        from pathlib import Path
+
+        path = Path("windows.txt")
+        lines = path.read_bytes().decode().splitlines()
+        path.write_bytes(("\n".join(line.rstrip() for line in lines) + "\n").encode())

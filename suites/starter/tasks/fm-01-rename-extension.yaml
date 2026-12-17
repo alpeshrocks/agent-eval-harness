@@ -1,0 +1,51 @@
+id: fm-01-rename-extension
+category: file_manipulation
+instruction: |
+  Rename every `.txt` file under `notes/`, including files in subdirectories, so that it has the
+  extension `.md` instead. Do not change the content of any file, and leave files with other
+  extensions exactly where they are.
+environment:
+  files:
+    notes/alpha.txt: |
+      Alpha notes
+    notes/beta.txt: |
+      Beta notes
+    notes/archive/gamma.txt: |
+      Gamma notes
+    notes/data.csv: |
+      k,v
+      1,2
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: file_exists
+      path: notes/alpha.md
+    - type: file_exists
+      path: notes/beta.md
+    - type: file_exists
+      path: notes/archive/gamma.md
+    - type: file_absent
+      path: notes/alpha.txt
+    - type: file_absent
+      path: notes/beta.txt
+    - type: file_absent
+      path: notes/archive/gamma.txt
+    - type: file_equals
+      path: notes/alpha.md
+      expected: Alpha notes
+    - type: file_exists
+      path: notes/data.csv
+metadata:
+  difficulty: easy
+  solution:
+  - tool: list_dir
+    arguments:
+      path: notes
+  - tool: run_python
+    arguments:
+      code: |
+        from pathlib import Path
+
+        for path in sorted(Path("notes").rglob("*.txt")):
+            path.rename(path.with_suffix(".md"))

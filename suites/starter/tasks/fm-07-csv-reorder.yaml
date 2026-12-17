@@ -1,0 +1,40 @@
+id: fm-07-csv-reorder
+category: file_manipulation
+instruction: |
+  Rewrite `people.csv` as `people_out.csv` with the columns in the order `id,email,name` and the
+  rows sorted by `id` in ascending numeric order. Keep the header row.
+environment:
+  files:
+    people.csv: |
+      name,id,email
+      Mina,10,mina@example.org
+      Arjun,2,arjun@example.org
+      Lea,7,lea@example.org
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: file_equals
+      path: people_out.csv
+      expected: |-
+        id,email,name
+        2,arjun@example.org,Arjun
+        7,lea@example.org,Lea
+        10,mina@example.org,Mina
+metadata:
+  difficulty: medium
+  solution:
+  - tool: read_file
+    arguments:
+      path: people.csv
+  - tool: run_python
+    arguments:
+      code: |
+        import csv
+
+        with open("people.csv", newline="") as handle:
+            rows = sorted(csv.DictReader(handle), key=lambda row: int(row["id"]))
+        with open("people_out.csv", "w", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=["id", "email", "name"], lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)

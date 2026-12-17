@@ -1,0 +1,34 @@
+id: da-01-revenue-total
+category: data_analysis
+instruction: |
+  `sales.csv` lists orders with a quantity and a unit price. Compute the total revenue (the sum
+  of quantity times unit price over all orders) and write it to `total.txt` as a number with
+  exactly two decimal places and nothing else.
+environment:
+  files:
+    sales.csv: |
+      order_id,quantity,unit_price
+      1001,3,19.99
+      1002,1,249.00
+      1003,12,4.50
+      1004,2,35.25
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: file_equals
+      path: total.txt
+      expected: '433.47'
+metadata:
+  difficulty: easy
+  solution:
+  - tool: run_python
+    arguments:
+      code: |
+        import csv
+        from decimal import Decimal
+
+        with open("sales.csv", newline="") as handle:
+            total = sum(Decimal(row["quantity"]) * Decimal(row["unit_price"]) for row in csv.DictReader(handle))
+        with open("total.txt", "w") as handle:
+            handle.write(f"{total:.2f}\n")

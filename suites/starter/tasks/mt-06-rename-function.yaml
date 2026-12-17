@@ -1,0 +1,54 @@
+id: mt-06-rename-function
+category: multi_tool
+instruction: |
+  Rename the function `calc_total` to `compute_total` everywhere in the `pkg` package: its
+  definition, every import, every call and the `__all__` list. Afterwards `python run_tests.py`
+  must print `ok`. Do not modify `run_tests.py`.
+environment:
+  fixtures: ../fixtures/rename_function
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: command_exits_zero
+      argv:
+      - python
+      - run_tests.py
+      stdout_contains: ok
+    - type: file_contains
+      path: pkg/__init__.py
+      text: calc_total
+      negate: true
+    - type: file_contains
+      path: pkg/billing.py
+      text: calc_total
+      negate: true
+    - type: file_contains
+      path: pkg/report.py
+      text: calc_total
+      negate: true
+    - type: file_contains
+      path: run_tests.py
+      text: assert not hasattr(pkg, "calc_total")
+metadata:
+  difficulty: hard
+  solution:
+  - tool: list_dir
+    arguments:
+      path: pkg
+  - tool: read_file
+    arguments:
+      path: pkg/billing.py
+  - tool: run_python
+    arguments:
+      code: |
+        from pathlib import Path
+
+        for path in Path("pkg").glob("*.py"):
+            path.write_text(path.read_text().replace("calc_total", "compute_total"))
+  - tool: run_python
+    arguments:
+      code: |
+        import runpy
+
+        runpy.run_path('run_tests.py')

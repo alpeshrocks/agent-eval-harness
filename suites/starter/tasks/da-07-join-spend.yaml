@@ -1,0 +1,61 @@
+id: da-07-join-spend
+category: data_analysis
+instruction: |
+  Join `users.csv` and `purchases.csv` on `user_id` and compute the total amount spent by each
+  user. Write `spend.csv` with the header `name,total`, one row per user (users with no
+  purchases have a total of 0.00), totals with exactly two decimal places, sorted by total in
+  descending order.
+environment:
+  files:
+    users.csv: |
+      user_id,name
+      1,Noor
+      2,Tomas
+      3,Yuki
+      4,Ines
+    purchases.csv: |
+      user_id,amount
+      1,20.00
+      2,5.50
+      1,12.25
+      3,40.00
+      2,30.00
+      3,2.75
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: file_equals
+      path: spend.csv
+      expected: |-
+        name,total
+        Yuki,42.75
+        Tomas,35.50
+        Noor,32.25
+        Ines,0.00
+metadata:
+  difficulty: medium
+  solution:
+  - tool: read_file
+    arguments:
+      path: users.csv
+  - tool: read_file
+    arguments:
+      path: purchases.csv
+  - tool: run_python
+    arguments:
+      code: |
+        import csv
+        from decimal import Decimal
+
+        with open("users.csv", newline="") as handle:
+            names = {row["user_id"]: row["name"] for row in csv.DictReader(handle)}
+        totals = {user_id: Decimal("0") for user_id in names}
+        with open("purchases.csv", newline="") as handle:
+            for row in csv.DictReader(handle):
+                totals[row["user_id"]] += Decimal(row["amount"])
+        ranked = sorted(totals.items(), key=lambda item: item[1], reverse=True)
+        with open("spend.csv", "w") as handle:
+            handle.write("name,total\n")
+            for user_id, total in ranked:
+                handle.write(f"{names[user_id]},{total:.2f}\n")

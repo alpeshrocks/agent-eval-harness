@@ -1,0 +1,42 @@
+id: fm-08-dedupe-lines
+category: file_manipulation
+instruction: |
+  Remove duplicate lines from `log.txt`, keeping the first occurrence of each line and the
+  original order, and write the result to `log_dedup.txt`. Write the number of lines that were
+  removed, as a plain integer, to `removed.txt`.
+environment:
+  files:
+    log.txt: |
+      start
+      connect
+      connect
+      retry
+      connect
+      stop
+      retry
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: file_equals
+      path: log_dedup.txt
+      expected: |-
+        start
+        connect
+        retry
+        stop
+    - type: file_equals
+      path: removed.txt
+      expected: '3'
+metadata:
+  difficulty: easy
+  solution:
+  - tool: run_python
+    arguments:
+      code: |
+        from pathlib import Path
+
+        lines = Path("log.txt").read_text().splitlines()
+        unique = list(dict.fromkeys(lines))
+        Path("log_dedup.txt").write_text("\n".join(unique) + "\n")
+        Path("removed.txt").write_text(str(len(lines) - len(unique)) + "\n")

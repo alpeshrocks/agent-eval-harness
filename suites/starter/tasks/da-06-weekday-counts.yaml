@@ -1,0 +1,45 @@
+id: da-06-weekday-counts
+category: data_analysis
+instruction: |
+  `events.csv` has one event per row with an ISO date. Count the events that fall on each day of
+  the week and write `weekday_counts.json`: a JSON object mapping the full English weekday name
+  (for example `Monday`) to the number of events. Include only weekdays that occur.
+environment:
+  files:
+    events.csv: |
+      event_id,date
+      e1,2026-12-14
+      e2,2026-12-14
+      e3,2026-12-15
+      e4,2026-12-16
+      e5,2026-12-18
+      e6,2026-12-19
+      e7,2026-12-21
+      e8,2026-12-23
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: json_equals
+      path: weekday_counts.json
+      expected:
+        Monday: 3
+        Tuesday: 1
+        Wednesday: 2
+        Friday: 1
+        Saturday: 1
+metadata:
+  difficulty: medium
+  solution:
+  - tool: run_python
+    arguments:
+      code: |
+        import csv
+        import json
+        from collections import Counter
+        from datetime import date
+
+        with open("events.csv", newline="") as handle:
+            counts = Counter(date.fromisoformat(row["date"]).strftime("%A") for row in csv.DictReader(handle))
+        with open("weekday_counts.json", "w") as handle:
+            json.dump(counts, handle)

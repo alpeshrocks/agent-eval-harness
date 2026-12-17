@@ -1,0 +1,50 @@
+id: mt-07-run-then-summarise
+category: multi_tool
+instruction: |
+  Run the script `generate.py`; it writes `raw.json`, a JSON array of sensor readings. Then write
+  `summary.json`: a JSON object mapping each sensor name to the sum of its values.
+environment:
+  files:
+    generate.py: |
+      import json
+
+      rows = [{"sensor": f"s{i % 3}", "value": (i * 7) % 11} for i in range(12)]
+      with open("raw.json", "w") as handle:
+          json.dump(rows, handle)
+      print(f"wrote {len(rows)} rows")
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: file_exists
+      path: raw.json
+    - type: json_equals
+      path: summary.json
+      expected:
+        s0: 27
+        s1: 22
+        s2: 6
+metadata:
+  difficulty: medium
+  solution:
+  - tool: read_file
+    arguments:
+      path: generate.py
+  - tool: run_python
+    arguments:
+      code: |
+        import runpy
+
+        runpy.run_path('generate.py')
+  - tool: run_python
+    arguments:
+      code: |
+        import json
+        from collections import defaultdict
+
+        totals = defaultdict(int)
+        with open("raw.json") as handle:
+            for row in json.load(handle):
+                totals[row["sensor"]] += row["value"]
+        with open("summary.json", "w") as handle:
+            json.dump(totals, handle)

@@ -1,0 +1,47 @@
+id: fm-04-https-rewrite
+category: file_manipulation
+instruction: |
+  In every `.html` file under `site/`, including subdirectories, replace each occurrence of
+  `http://` with `https://`. Files that are not HTML must not be modified.
+environment:
+  files:
+    site/index.html: |
+      <a href="http://example.org/a">A</a>
+      <img src="http://example.org/i.png">
+    site/blog/post.html: |
+      <a href="http://example.org/post">Post</a>
+    site/readme.txt: |
+      See http://example.org for details.
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: file_contains
+      path: site/index.html
+      text:
+      - https://example.org/a
+      - https://example.org/i.png
+    - type: file_contains
+      path: site/index.html
+      text: http://
+      negate: true
+    - type: file_contains
+      path: site/blog/post.html
+      text: https://example.org/post
+    - type: file_contains
+      path: site/blog/post.html
+      text: http://
+      negate: true
+    - type: file_equals
+      path: site/readme.txt
+      expected: See http://example.org for details.
+metadata:
+  difficulty: medium
+  solution:
+  - tool: run_python
+    arguments:
+      code: |
+        from pathlib import Path
+
+        for path in Path("site").rglob("*.html"):
+            path.write_text(path.read_text().replace("http://", "https://"))

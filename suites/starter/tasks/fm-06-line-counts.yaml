@@ -1,0 +1,50 @@
+id: fm-06-line-counts
+category: file_manipulation
+instruction: |
+  Write `counts.json`: a JSON object that maps each `.py` file under `src/` to its number of
+  non-blank lines. Use POSIX paths relative to the working directory as keys (for example
+  `src/app.py`). A line is blank when it contains only whitespace. Include `.py` files that are
+  empty, with a count of 0, and ignore files that are not Python.
+environment:
+  files:
+    src/app.py: |
+      import os
+
+
+      def main():
+          return 1
+    src/util/helpers.py: |
+      # helpers
+
+      def a():
+          pass
+
+      def b():
+          pass
+    src/util/__init__.py: ''
+    src/README.md: |
+      docs
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: json_equals
+      path: counts.json
+      expected:
+        src/app.py: 3
+        src/util/helpers.py: 5
+        src/util/__init__.py: 0
+metadata:
+  difficulty: medium
+  solution:
+  - tool: run_python
+    arguments:
+      code: |
+        import json
+        from pathlib import Path
+
+        counts = {
+            path.as_posix(): sum(1 for line in path.read_text().splitlines() if line.strip())
+            for path in Path("src").rglob("*.py")
+        }
+        Path("counts.json").write_text(json.dumps(counts, indent=2))

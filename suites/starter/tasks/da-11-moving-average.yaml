@@ -1,0 +1,46 @@
+id: da-11-moving-average
+category: data_analysis
+instruction: |
+  `temps.csv` has one temperature per day. Compute the three-day moving average: for each day
+  from the third onwards, the mean of that day's temperature and the two days before it. Write
+  `moving.csv` with the header `day,avg` and one row per such day, with the average rounded to
+  one decimal place.
+environment:
+  files:
+    temps.csv: |
+      day,temp
+      1,10
+      2,13
+      3,16
+      4,13
+      5,10
+      6,13
+      7,19
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: file_equals
+      path: moving.csv
+      expected: |-
+        day,avg
+        3,13.0
+        4,14.0
+        5,13.0
+        6,12.0
+        7,14.0
+metadata:
+  difficulty: medium
+  solution:
+  - tool: run_python
+    arguments:
+      code: |
+        import csv
+
+        with open("temps.csv", newline="") as handle:
+            rows = [(row["day"], float(row["temp"])) for row in csv.DictReader(handle)]
+        with open("moving.csv", "w") as handle:
+            handle.write("day,avg\n")
+            for index in range(2, len(rows)):
+                window = [value for _, value in rows[index - 2:index + 1]]
+                handle.write(f"{rows[index][0]},{sum(window) / 3:.1f}\n")

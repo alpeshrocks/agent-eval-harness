@@ -1,0 +1,69 @@
+id: mt-12-reconcile
+category: multi_tool
+instruction: |
+  Reconcile `bank.csv` against `ledger.csv`; both have the columns `txn_id` and `amount`. Write
+  `unmatched.json` with three sorted JSON arrays of transaction ids: `bank_only` (in the bank file
+  but not the ledger), `ledger_only` (in the ledger but not the bank file) and `amount_mismatch`
+  (in both files with different amounts). Then reply with the total number of ids across the
+  three arrays, as a number only, as your final answer.
+environment:
+  files:
+    bank.csv: |
+      txn_id,amount
+      T1,100.00
+      T2,45.10
+      T3,12.00
+      T5,60.00
+    ledger.csv: |
+      txn_id,amount
+      T1,100.00
+      T2,45.10
+      T4,8.25
+      T5,61.00
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: json_equals
+      path: unmatched.json
+      expected:
+        bank_only:
+        - T3
+        ledger_only:
+        - T4
+        amount_mismatch:
+        - T5
+    - type: output_matches
+      pattern: ^\s*3\.?\s*$
+metadata:
+  difficulty: hard
+  solution:
+  - tool: read_file
+    arguments:
+      path: bank.csv
+  - tool: read_file
+    arguments:
+      path: ledger.csv
+  - tool: run_python
+    arguments:
+      code: |
+        import csv
+        import json
+        from decimal import Decimal
+
+
+        def load(name):
+            with open(name, newline="") as handle:
+                return {row["txn_id"]: Decimal(row["amount"]) for row in csv.DictReader(handle)}
+
+
+        bank, ledger = load("bank.csv"), load("ledger.csv")
+        result = {
+            "bank_only": sorted(set(bank) - set(ledger)),
+            "ledger_only": sorted(set(ledger) - set(bank)),
+            "amount_mismatch": sorted(key for key in set(bank) & set(ledger) if bank[key] != ledger[key]),
+        }
+        with open("unmatched.json", "w") as handle:
+            json.dump(result, handle)
+        print(sum(len(ids) for ids in result.values()))
+  - final_output: '3'

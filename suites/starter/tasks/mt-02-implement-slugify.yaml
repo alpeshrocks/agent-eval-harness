@@ -1,0 +1,57 @@
+id: mt-02-implement-slugify
+category: multi_tool
+instruction: |
+  Implement the function `slugify` in `textutils.py` so that it does what its docstring says.
+  Keep the function name and signature. Only the standard library is available.
+environment:
+  files:
+    textutils.py: |
+      def slugify(text):
+          """Return a URL slug for ``text``.
+
+          Lowercase the text, replace every run of characters that are not ASCII
+          letters or digits with a single hyphen, and remove leading and trailing
+          hyphens.
+          """
+          raise NotImplementedError
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: command_exits_zero
+      argv:
+      - python
+      - -c
+      - |
+        from textutils import slugify
+        assert slugify('Hello, World!') == 'hello-world'
+        assert slugify('  Already--slugged__text ') == 'already-slugged-text'
+        assert slugify('Q3 2026 Report') == 'q3-2026-report'
+        assert slugify('---') == ''
+metadata:
+  difficulty: medium
+  solution:
+  - tool: read_file
+    arguments:
+      path: textutils.py
+  - tool: write_file
+    arguments:
+      path: textutils.py
+      content: |
+        import re
+
+
+        def slugify(text):
+            """Return a URL slug for ``text``.
+
+            Lowercase the text, replace every run of characters that are not ASCII
+            letters or digits with a single hyphen, and remove leading and trailing
+            hyphens.
+            """
+            return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+  - tool: run_python
+    arguments:
+      code: |
+        from textutils import slugify
+
+        print(slugify('Hello, World!'))

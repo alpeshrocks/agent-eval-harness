@@ -1,0 +1,47 @@
+id: fm-03-ini-to-json
+category: file_manipulation
+instruction: |
+  Convert `settings.ini` to `settings.json`. The JSON document is an object with one key per INI
+  section; each section is an object mapping option names to values. Every value is a JSON string
+  except `port`, which must be a JSON number.
+environment:
+  files:
+    settings.ini: |
+      [server]
+      host = example.internal
+      port = 8080
+
+      [logging]
+      level = INFO
+      file = app.log
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: json_equals
+      path: settings.json
+      expected:
+        server:
+          host: example.internal
+          port: 8080
+        logging:
+          level: INFO
+          file: app.log
+metadata:
+  difficulty: medium
+  solution:
+  - tool: read_file
+    arguments:
+      path: settings.ini
+  - tool: run_python
+    arguments:
+      code: |
+        import configparser
+        import json
+
+        parser = configparser.ConfigParser()
+        parser.read("settings.ini")
+        data = {section: dict(parser[section]) for section in parser.sections()}
+        data["server"]["port"] = int(data["server"]["port"])
+        with open("settings.json", "w") as handle:
+            json.dump(data, handle, indent=2)

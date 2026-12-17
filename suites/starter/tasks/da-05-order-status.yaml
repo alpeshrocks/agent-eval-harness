@@ -1,0 +1,76 @@
+id: da-05-order-status
+category: data_analysis
+instruction: |
+  `orders.json` contains an object with an `orders` array. Count the orders by their `status`
+  and write `status_counts.json`: a JSON object mapping each status that occurs to its count.
+environment:
+  files:
+    orders.json: |
+      {
+        "orders": [
+          {
+            "id": 1,
+            "status": "shipped",
+            "items": 2
+          },
+          {
+            "id": 2,
+            "status": "pending",
+            "items": 3
+          },
+          {
+            "id": 3,
+            "status": "shipped",
+            "items": 1
+          },
+          {
+            "id": 4,
+            "status": "cancelled",
+            "items": 2
+          },
+          {
+            "id": 5,
+            "status": "shipped",
+            "items": 3
+          },
+          {
+            "id": 6,
+            "status": "returned",
+            "items": 1
+          },
+          {
+            "id": 7,
+            "status": "pending",
+            "items": 2
+          },
+          {
+            "id": 8,
+            "status": "shipped",
+            "items": 3
+          }
+        ]
+      }
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: json_equals
+      path: status_counts.json
+      expected:
+        shipped: 4
+        pending: 2
+        cancelled: 1
+        returned: 1
+metadata:
+  difficulty: easy
+  solution:
+  - tool: run_python
+    arguments:
+      code: |
+        import json
+        from collections import Counter
+
+        with open("orders.json") as handle:
+            counts = Counter(order["status"] for order in json.load(handle)["orders"])
+        with open("status_counts.json", "w") as handle:
+            json.dump(counts, handle)

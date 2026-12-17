@@ -1,0 +1,44 @@
+id: fm-02-merge-sorted
+category: file_manipulation
+instruction: |
+  The files `part1.txt`, `part2.txt` and `part3.txt` each hold one word per line. Write
+  `merged.txt` containing every distinct word from the three files, one per line, sorted
+  alphabetically, with no duplicates and no blank lines.
+environment:
+  files:
+    part1.txt: |
+      pear
+      apple
+      fig
+    part2.txt: |
+      banana
+      apple
+      cherry
+    part3.txt: |
+      fig
+      date
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: file_equals
+      path: merged.txt
+      expected: |-
+        apple
+        banana
+        cherry
+        date
+        fig
+        pear
+metadata:
+  difficulty: easy
+  solution:
+  - tool: run_python
+    arguments:
+      code: |
+        from pathlib import Path
+
+        words = set()
+        for name in ("part1.txt", "part2.txt", "part3.txt"):
+            words.update(line.strip() for line in Path(name).read_text().splitlines() if line.strip())
+        Path("merged.txt").write_text("\n".join(sorted(words)) + "\n")

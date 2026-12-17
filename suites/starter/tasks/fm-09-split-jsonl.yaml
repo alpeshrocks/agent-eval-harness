@@ -1,0 +1,57 @@
+id: fm-09-split-jsonl
+category: file_manipulation
+instruction: |
+  Split `records.jsonl` into files of at most 4 lines each in a new directory `chunks/`. Name
+  the files `chunk_000.jsonl`, `chunk_001.jsonl` and so on, in the order of the original lines.
+  Copy each line unchanged.
+environment:
+  files:
+    records.jsonl: |
+      {"n": 1}
+      {"n": 2}
+      {"n": 3}
+      {"n": 4}
+      {"n": 5}
+      {"n": 6}
+      {"n": 7}
+      {"n": 8}
+      {"n": 9}
+      {"n": 10}
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: file_equals
+      path: chunks/chunk_000.jsonl
+      expected: |-
+        {"n": 1}
+        {"n": 2}
+        {"n": 3}
+        {"n": 4}
+    - type: file_equals
+      path: chunks/chunk_001.jsonl
+      expected: |-
+        {"n": 5}
+        {"n": 6}
+        {"n": 7}
+        {"n": 8}
+    - type: file_equals
+      path: chunks/chunk_002.jsonl
+      expected: |-
+        {"n": 9}
+        {"n": 10}
+    - type: file_absent
+      path: chunks/chunk_003.jsonl
+metadata:
+  difficulty: medium
+  solution:
+  - tool: run_python
+    arguments:
+      code: |
+        from pathlib import Path
+
+        lines = Path("records.jsonl").read_text().splitlines()
+        Path("chunks").mkdir(exist_ok=True)
+        for index in range(0, len(lines), 4):
+            name = f"chunk_{index // 4:03d}.jsonl"
+            Path("chunks", name).write_text("\n".join(lines[index:index + 4]) + "\n")

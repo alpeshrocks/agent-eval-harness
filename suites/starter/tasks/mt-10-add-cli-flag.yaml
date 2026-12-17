@@ -1,0 +1,78 @@
+id: mt-10-add-cli-flag
+category: multi_tool
+instruction: |
+  `greet.py` prints a greeting for the name given on the command line (`world` when no name is
+  given). Add an optional `--shout` flag that prints the same greeting in upper case. The flag
+  may appear before or after the name. Without the flag the behaviour must not change.
+environment:
+  files:
+    greet.py: |
+      import sys
+
+
+      def main(argv):
+          name = argv[1] if len(argv) > 1 else "world"
+          print(f"Hello, {name}")
+
+
+      if __name__ == "__main__":
+          main(sys.argv)
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: command_exits_zero
+      argv:
+      - python
+      - greet.py
+      - Ada
+      stdout_contains: Hello, Ada
+    - type: command_exits_zero
+      argv:
+      - python
+      - greet.py
+      stdout_contains: Hello, world
+    - type: command_exits_zero
+      argv:
+      - python
+      - greet.py
+      - Ada
+      - --shout
+      stdout_contains: HELLO, ADA
+    - type: command_exits_zero
+      argv:
+      - python
+      - greet.py
+      - --shout
+      - Ada
+      stdout_contains: HELLO, ADA
+metadata:
+  difficulty: medium
+  solution:
+  - tool: read_file
+    arguments:
+      path: greet.py
+  - tool: write_file
+    arguments:
+      path: greet.py
+      content: |
+        import argparse
+
+
+        def main(argv=None):
+            parser = argparse.ArgumentParser()
+            parser.add_argument("name", nargs="?", default="world")
+            parser.add_argument("--shout", action="store_true")
+            args = parser.parse_args(argv)
+            message = f"Hello, {args.name}"
+            print(message.upper() if args.shout else message)
+
+
+        if __name__ == "__main__":
+            main()
+  - tool: run_python
+    arguments:
+      code: |
+        import subprocess, sys
+
+        print(subprocess.run([sys.executable, 'greet.py', 'Ada', '--shout'], capture_output=True, text=True).stdout)

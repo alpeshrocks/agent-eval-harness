@@ -1,0 +1,14 @@
+id: reverse-file
+category: transform
+instruction: Write the content of `input.txt`, reversed character by character, to `output.txt`.
+environment:
+  files:
+    input.txt: |
+      stressed
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: file_equals
+      path: output.txt
+      expected: desserts

@@ -1,0 +1,29 @@
+id: mt-09-install-order
+category: multi_tool
+instruction: |
+  `deps.json` maps each package to the list of packages it depends on. Write `install_order.txt`
+  with one package name per line, listing every package exactly once, in an order in which every
+  package comes after all of its dependencies. Any valid order is accepted.
+environment:
+  files:
+    deps.json: |
+      {"app": ["web", "db"], "web": ["http", "templates"], "db": ["driver"], "http": [], "templates": ["http"], "driver": []}
+grader:
+  type: programmatic
+  config:
+    check: checks.py:topological_order
+metadata:
+  difficulty: hard
+  solution:
+  - tool: read_file
+    arguments:
+      path: deps.json
+  - tool: run_python
+    arguments:
+      code: |
+        import json
+        from graphlib import TopologicalSorter
+        from pathlib import Path
+
+        graph = json.loads(Path("deps.json").read_text())
+        Path("install_order.txt").write_text("\n".join(TopologicalSorter(graph).static_order()) + "\n")

@@ -1,0 +1,46 @@
+id: mt-05-log-triage
+category: multi_tool
+instruction: |
+  Triage `app.log`. Each line has a timestamp, a level and a message; messages of level `ERROR`
+  start with an error code such as `E42`. Write `errors.json`: a JSON object mapping each error
+  code to the number of `ERROR` lines with that code. Write the timestamp of the first `ERROR`
+  line, and nothing else, to `first_error.txt`.
+environment:
+  files:
+    app.log: |
+      2026-12-01T08:00:01Z INFO  service started
+      2026-12-01T08:00:07Z WARN  cache miss ratio high
+      2026-12-01T08:01:12Z ERROR E42 database timeout
+      2026-12-01T08:01:15Z INFO  retrying
+      2026-12-01T08:02:40Z ERROR E17 upstream refused connection
+      2026-12-01T08:03:02Z ERROR E42 database timeout
+      2026-12-01T08:05:55Z INFO  recovered
+      2026-12-01T08:09:31Z ERROR E42 database timeout
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: json_equals
+      path: errors.json
+      expected:
+        E42: 3
+        E17: 1
+    - type: file_equals
+      path: first_error.txt
+      expected: '2026-12-01T08:01:12Z'
+metadata:
+  difficulty: medium
+  solution:
+  - tool: read_file
+    arguments:
+      path: app.log
+  - tool: run_python
+    arguments:
+      code: |
+        import json
+        from collections import Counter
+        from pathlib import Path
+
+        errors = [line.split() for line in Path("app.log").read_text().splitlines() if " ERROR " in line]
+        Path("errors.json").write_text(json.dumps(Counter(parts[2] for parts in errors)))
+        Path("first_error.txt").write_text(errors[0][0] + "\n")

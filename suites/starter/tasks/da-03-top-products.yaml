@@ -1,0 +1,39 @@
+id: da-03-top-products
+category: data_analysis
+instruction: |
+  `units.csv` lists products and the number of units sold. Write `top3.csv` with the same header
+  and the three products with the most units sold, in descending order of units.
+environment:
+  files:
+    units.csv: |
+      product,units
+      widget,120
+      gadget,340
+      doohickey,75
+      gizmo,210
+      sprocket,95
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: file_equals
+      path: top3.csv
+      expected: |-
+        product,units
+        gadget,340
+        gizmo,210
+        widget,120
+metadata:
+  difficulty: easy
+  solution:
+  - tool: run_python
+    arguments:
+      code: |
+        import csv
+
+        with open("units.csv", newline="") as handle:
+            rows = sorted(csv.DictReader(handle), key=lambda row: int(row["units"]), reverse=True)[:3]
+        with open("top3.csv", "w", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=["product", "units"], lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)

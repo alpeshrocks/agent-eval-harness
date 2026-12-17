@@ -1,0 +1,42 @@
+id: da-02-team-means
+category: data_analysis
+instruction: |
+  `scores.csv` has one row per team member. Write `team_means.json`: a JSON object that maps
+  each team name to the mean score of its members, as a number.
+environment:
+  files:
+    scores.csv: |
+      team,member,score
+      red,a,80
+      red,b,90
+      blue,c,70
+      blue,d,75
+      blue,e,95
+      green,f,88
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: json_equals
+      path: team_means.json
+      expected:
+        red: 85.0
+        blue: 80.0
+        green: 88.0
+      tolerance: 1.0e-06
+metadata:
+  difficulty: easy
+  solution:
+  - tool: run_python
+    arguments:
+      code: |
+        import csv
+        import json
+        from collections import defaultdict
+
+        scores = defaultdict(list)
+        with open("scores.csv", newline="") as handle:
+            for row in csv.DictReader(handle):
+                scores[row["team"]].append(float(row["score"]))
+        with open("team_means.json", "w") as handle:
+            json.dump({team: sum(values) / len(values) for team, values in scores.items()}, handle)

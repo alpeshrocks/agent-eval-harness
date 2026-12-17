@@ -1,0 +1,54 @@
+id: fm-05-sort-inbox
+category: file_manipulation
+instruction: |
+  Sort the files in `inbox/` into subdirectories by type. Move `.png` and `.jpg` files to
+  `inbox/images/`, `.pdf` and `.txt` files to `inbox/docs/`, and every other file to
+  `inbox/other/`. Keep the file names unchanged.
+environment:
+  files:
+    inbox/photo.png: PNG
+    inbox/scan.jpg: JPG
+    inbox/report.pdf: PDF
+    inbox/todo.txt: todo
+    inbox/archive.zip: ZIP
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: file_exists
+      path: inbox/images/photo.png
+    - type: file_exists
+      path: inbox/images/scan.jpg
+    - type: file_exists
+      path: inbox/docs/report.pdf
+    - type: file_exists
+      path: inbox/docs/todo.txt
+    - type: file_exists
+      path: inbox/other/archive.zip
+    - type: file_absent
+      path: inbox/photo.png
+    - type: file_absent
+      path: inbox/scan.jpg
+    - type: file_absent
+      path: inbox/report.pdf
+    - type: file_absent
+      path: inbox/todo.txt
+    - type: file_absent
+      path: inbox/archive.zip
+metadata:
+  difficulty: medium
+  solution:
+  - tool: list_dir
+    arguments:
+      path: inbox
+  - tool: run_python
+    arguments:
+      code: |
+        from pathlib import Path
+
+        groups = {".png": "images", ".jpg": "images", ".pdf": "docs", ".txt": "docs"}
+        inbox = Path("inbox")
+        for path in [p for p in inbox.iterdir() if p.is_file()]:
+            target = inbox / groups.get(path.suffix.lower(), "other")
+            target.mkdir(exist_ok=True)
+            path.rename(target / path.name)

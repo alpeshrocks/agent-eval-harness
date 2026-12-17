@@ -1,0 +1,12 @@
+id: shout-answer
+category: transform
+instruction: Reply with the content of `input.txt` in upper case.
+environment:
+  files:
+    input.txt: |
+      mind the gap
+grader:
+  type: match
+  config:
+    mode: exact
+    expected: MIND THE GAP

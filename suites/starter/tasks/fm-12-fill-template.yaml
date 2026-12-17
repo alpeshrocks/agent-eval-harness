@@ -1,0 +1,49 @@
+id: fm-12-fill-template
+category: file_manipulation
+instruction: |
+  Fill in `template.txt` using the values in `values.json` and write the result to `letter.txt`.
+  Each placeholder has the form `{{key}}` and is replaced by the value of that key. Everything
+  else in the template is copied unchanged.
+environment:
+  files:
+    template.txt: |
+      Dear {{name}},
+
+      Your order {{order_id}} ships on {{ship_date}}.
+
+      Regards,
+      {{sender}}
+    values.json: |
+      {"name": "Priya", "order_id": "A-1042", "ship_date": "2026-12-21", "sender": "Fulfilment Team"}
+grader:
+  type: programmatic
+  config:
+    checks:
+    - type: file_equals
+      path: letter.txt
+      expected: |-
+        Dear Priya,
+
+        Your order A-1042 ships on 2026-12-21.
+
+        Regards,
+        Fulfilment Team
+metadata:
+  difficulty: easy
+  solution:
+  - tool: read_file
+    arguments:
+      path: template.txt
+  - tool: read_file
+    arguments:
+      path: values.json
+  - tool: run_python
+    arguments:
+      code: |
+        import json
+        from pathlib import Path
+
+        text = Path("template.txt").read_text()
+        for key, value in json.loads(Path("values.json").read_text()).items():
+            text = text.replace("{{" + key + "}}", str(value))
+        Path("letter.txt").write_text(text)

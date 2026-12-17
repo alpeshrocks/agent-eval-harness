@@ -1,0 +1,7 @@
+name: adapter-example
+description: Three small tasks used to show a custom adapter end to end.
+budget:
+  max_steps: 5
+  max_tokens: 10000
+  max_seconds: 30
+trials: 3
