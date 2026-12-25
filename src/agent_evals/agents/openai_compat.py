@@ -2,7 +2,7 @@
 
 Conforms directly to the frozen Contract v1 :class:`~agent_evals.types.Agent`
 protocol and targets any server exposing ``POST /chat/completions`` (such as
-``agent-serve``, Ollama, ``llama-server``, or vLLM). Accepts an injectable
+``agent-llm-inference-server``, Ollama, ``llama-server``, or vLLM). Accepts an injectable
 :class:`httpx.AsyncBaseTransport` for offline testing without network access.
 """
 

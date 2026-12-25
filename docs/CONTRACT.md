@@ -13,11 +13,11 @@ removals are not.
 | 2 | `coding-agent-from-scratch` | `codeagent` | `codeagent` | Common test subject; framework-free agent loop |
 | 3 | `fpga-toolchain-mcp` | `fpga_mcp` | `fpga-mcp` | MCP server exposing lint, simulate, synthesise, place-and-route |
 | 4 | `durable-agent-orchestrator` | `durable` | `durable` | Crash-safe multi-agent workflow engine with human gates |
-| 5 | `gpt-from-scratch-toolcalling` | `scratchgpt` | `scratchgpt` | Transformer from scratch plus tool-calling fine-tune |
-| 6 | `agentic-rag-measured` | `agentic_rag` | `arag` | Agentic retrieval with a stage-by-stage ablation |
+| 5 | `pytorch-gpt-tool-calling` | `scratchgpt` | `scratchgpt` | Transformer from scratch plus tool-calling fine-tune |
+| 6 | `agentic-rag-ablation-benchmark` | `agentic_rag` | `arag` | Agentic retrieval with a stage-by-stage ablation |
 | 7 | `agent-memory-system` | `agent_memory` | `agentmem` | Long-term memory with write, recall and forget policies |
-| 8 | `injection-redteam-guardrails` | `guardbench` | `guardbench` | Prompt-injection evaluation suite and defence matrix |
-| - | `portfolio-profile` | - | - | Profile page, master plan, this contract, shared standards |
+| 8 | `prompt-injection-redteam-guardrails` | `guardbench` | `guardbench` | Prompt-injection evaluation suite and defence matrix |
+| - | `agentic-ai-portfolio-overview` | - | - | Profile page, master plan, this contract, shared standards |
 
 The canonical copy of this document lives in `agent-eval-harness/docs/CONTRACT.md`.
 All repositories sit side by side in one parent directory. Cross-repository
