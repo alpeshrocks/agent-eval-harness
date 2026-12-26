@@ -1,0 +1,96 @@
+{
+  "run_id": "ollama-qwen2.5-7b",
+  "suite": "starter",
+  "agent": "llm-qwen2.5:7b",
+  "model": "qwen2.5:7b",
+  "trials": 5,
+  "tasks": 36,
+  "metrics": {
+    "success_rate": {
+      "mean": 0.21666666666666667,
+      "ci_low": 0.16274157861520305,
+      "ci_high": 0.28243253687371095,
+      "n": 180
+    },
+    "cost_per_success_usd": {
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n": 39
+    },
+    "steps_per_task": {
+      "mean": 4.972222222222222,
+      "ci_low": 4.505416666666667,
+      "ci_high": 5.466805555555556,
+      "n": 180
+    },
+    "tool_error_rate": {
+      "mean": 0.31124260355029587,
+      "ci_low": 0.2809380309399679,
+      "ci_high": 0.3432556312744219,
+      "n": 845
+    },
+    "latency_ms": {
+      "p50": 20866.635001000075,
+      "p90": 80430.29391609991,
+      "p99": 120008.53180490006
+    }
+  },
+  "extra_metrics": {},
+  "by_category": {
+    "data_analysis": {
+      "success_rate": {
+        "mean": 0.16666666666666666,
+        "ci_low": 0.0931317697919145,
+        "ci_high": 0.2803161316361453,
+        "n": 60
+      }
+    },
+    "file_manipulation": {
+      "success_rate": {
+        "mean": 0.3,
+        "ci_low": 0.19898166138769108,
+        "ci_high": 0.42508707946914487,
+        "n": 60
+      }
+    },
+    "multi_tool": {
+      "success_rate": {
+        "mean": 0.18333333333333332,
+        "ci_low": 0.10557796889197638,
+        "ci_high": 0.2991975374646805,
+        "n": 60
+      }
+    }
+  },
+  "counts": {
+    "expected": 180,
+    "completed": 180,
+    "passed": 39,
+    "failed": 141,
+    "errored": 7
+  },
+  "usage": {
+    "input_tokens": 73394,
+    "output_tokens": 80961,
+    "cache_read_tokens": 780354,
+    "cache_write_tokens": 0,
+    "cost_usd": 0.0
+  },
+  "failure_taxonomy": {
+    "budget_exhaustion": 7,
+    "loop": 6,
+    "bad_arguments": 1,
+    "premature_stop": 5,
+    "incorrect_result": 122
+  },
+  "stop_reasons": {
+    "completed": 173,
+    "timeout": 7
+  },
+  "unpriced_models": [
+    "qwen2.5:7b"
+  ],
+  "seed": 0,
+  "harness_version": "0.1.0"
+}

@@ -44,6 +44,49 @@ How to read it:
 - The measured success rates of the noisy agents (91.7, 68.9 and 46.7 percent) sit near their nominal values (90, 70 and 50 percent), and each nominal value lies inside the reported interval.
 - Success rate, steps and tool-error figures are identical on every invocation with the same seed. Latency is wall-clock time and is not; see [Limitations](#limitations).
 
+### Measured: real open-weight models on the starter suite
+
+Two open-weight tool-calling models were evaluated end-to-end through the `llm` agent (`OpenAICompatProvider` against a local Ollama server on Google Colab) using [notebooks/colab_eval.ipynb](notebooks/colab_eval.ipynb).
+
+- Conditions: suite `suites/starter` (36 tasks, 12 per category), 5 trials per task (180 trials per run), seed 0, 4 workers, local environments, Python 3.12.3 on Linux 6.6.159+ x86_64 with an NVIDIA **Tesla T4** (15,360 MB VRAM), Ollama 0.40.26 (`OLLAMA_CONTEXT_LENGTH=8192`, `OLLAMA_NUM_PARALLEL=4`). Source commit `ece497efc2b5ce3394c6f13d8b7aa7cf5cf8ea2e`.
+- Artifacts: [results/colab/models.md](results/colab/models.md), [results/colab/environment.txt](results/colab/environment.txt), [results/colab/report_ollama-qwen2.5-7b.md](results/colab/report_ollama-qwen2.5-7b.md), [results/colab/report_ollama-llama3.1-8b.md](results/colab/report_ollama-llama3.1-8b.md); raw SQLite stores and JSON Lines trajectories are under [results/colab/runs/](results/colab/runs/).
+- Local/Colab Ollama models have $0 API cost and appear under `unpriced_models` (`cost_usd` recorded as `$0.0000`).
+
+| Run | Agent | Model | Tasks x trials | Success rate [95% CI] | Cost per success | Steps per task [95% CI] | Tool error rate [95% CI] | Latency p50 / p90 (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ollama-qwen2.5-7b` | llm-qwen2.5:7b | qwen2.5:7b | 36 x 5 | 21.7% [16.3, 28.2] | $0.0000 [0.0000, 0.0000] | 4.97 [4.51, 5.47] | 31.1% [28.1, 34.3] | 20867 / 80430 |
+| `ollama-llama3.1-8b` | llm-llama3.1:8b | llama3.1:8b | 36 x 5 | 3.9% [1.9, 7.8] | $0.0000 [0.0000, 0.0000] | 2.53 [2.26, 2.81] | 42.5% [37.2, 48.1] | 9566 / 57849 |
+
+| Run | data_analysis | file_manipulation | multi_tool |
+| --- | --- | --- | --- |
+| `ollama-qwen2.5-7b` | 16.7% [9.3, 28.0] | 30.0% [19.9, 42.5] | 18.3% [10.6, 29.9] |
+| `ollama-llama3.1-8b` | 5.0% [1.7, 13.7] | 6.7% [2.6, 15.9] | 0.0% [0.0, 6.0] |
+
+Head-to-head comparison (`evals diff results/colab/runs/ollama-qwen2.5-7b results/colab/runs/ollama-llama3.1-8b`, from [results/colab/diff_ollama-qwen2.5-7b_vs_ollama-llama3.1-8b.md](results/colab/diff_ollama-qwen2.5-7b_vs_ollama-llama3.1-8b.md)):
+
+> Baseline (A): `ollama-qwen2.5-7b` (agent `llm-qwen2.5:7b`). Candidate (B): `ollama-llama3.1-8b` (agent `llm-llama3.1:8b`). Tasks compared: 36.
+>
+> Run B is 17.8 points lower in success rate (95% interval [-28.9, -8.9] points, paired bootstrap over tasks). The interval excludes zero, so the change is unlikely to be noise at this sample size. Majority-vote flips: 7 pass to fail, 0 fail to pass (exact McNemar p = 0.0156).
+
+The seven majority-vote regressions from `qwen2.5:7b` to `llama3.1:8b` were `da-08-outliers` (4/5 -> 0/5), `da-09-sqlite-top-customer` (3/5 -> 1/5), `fm-02-merge-sorted` (3/5 -> 1/5), `fm-04-https-rewrite` (4/5 -> 0/5), `fm-07-csv-reorder` (4/5 -> 0/5), `mt-01-fix-failing-test` (5/5 -> 0/5) and `mt-07-run-then-summarise` (3/5 -> 0/5). `evals gate --max-drop 0.05` ([results/colab/gate_ollama-qwen2.5-7b_vs_ollama-llama3.1-8b.txt](results/colab/gate_ollama-qwen2.5-7b_vs_ollama-llama3.1-8b.txt)):
+
+```text
+gate: FAIL
+baseline  ollama-qwen2.5-7b: 21.7%
+candidate ollama-llama3.1-8b: 3.9%
+drop      +17.8 points (95% interval +8.9 to +28.9 points), allowed 5.0
+reason    drop of 17.8 points exceeds the allowed 5.0
+```
+
+Failure taxonomy and token usage on the live model runs:
+
+| Run | Tokens (input / output / cache read) | Completed / timeout | incorrect_result | budget_exhaustion | bad_arguments | loop | premature_stop |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `ollama-qwen2.5-7b` | 73,394 / 80,961 / 780,354 | 173 / 7 | 122 | 7 | 1 | 6 | 5 |
+| `ollama-llama3.1-8b` | 45,069 / 34,993 / 228,158 | 170 / 10 | 153 | 10 | 7 | 3 | 0 |
+
+Most failed tool calls happened inside `run_python`: 239 of 312 `run_python` calls errored for `qwen2.5:7b` (notably 74 `SyntaxError: invalid syntax` and 32 `NameError: name 'read_file' is not defined` where the model called a tool name as a Python function) and 127 of 179 for `llama3.1:8b` (including 39 `ModuleNotFoundError: No module named 'pandas'` despite the tool description stating only the standard library is guaranteed, plus 14 `IndentationError` and 10 `SyntaxError` line-continuation errors). Both runs finished every trial cleanly with zero harness crashes; the 7 and 10 `budget_exhaustion` rows were 120-second wall-clock timeouts.
+
 ### Measured: run comparison (`evals diff`)
 
 `evals diff results/runs/noisy-0.1 results/runs/noisy-0.3`, from [results/diff_noisy-0.1_vs_noisy-0.3.md](results/diff_noisy-0.1_vs_noisy-0.3.md) (reference agents, same conditions as above):
@@ -128,16 +171,15 @@ A kappa of 0.583 says plainly that the keyword judge is a stand-in for tests and
 
 ## Projected results (not yet measured)
 
-Nothing in this section has been run. The build had no API key, so the model code paths are implemented and unit tested against fake transports only.
+Open-weight models served by Ollama via `OpenAICompatProvider` have been measured above. The Anthropic API rows below have not been run because no `ANTHROPIC_API_KEY` was available, so `AnthropicProvider` remains tested against fake transports only.
 
 | Agent | Model | Success rate | Cost per success | Status |
 | --- | --- | --- | --- | --- |
 | `llm` (Anthropic provider) | `claude-opus-5-5` | not yet run | not yet run | not yet run |
 | `llm` (Anthropic provider) | `claude-sonnet-5-5` | not yet run | not yet run | not yet run |
 | `llm` (Anthropic provider) | `claude-haiku-5-5` | not yet run | not yet run | not yet run |
-| `llm` (OpenAI-compatible provider) | open-weight model served by Ollama | not yet run | not yet run | not yet run |
 
-Commands that will produce the real values:
+Commands that will produce the Anthropic values (and reproduce the Ollama runs above):
 
 ```bash
 export ANTHROPIC_API_KEY=...   # read by the anthropic SDK; never written to disk by the harness
@@ -146,11 +188,9 @@ run --agent-arg model=claude-opus-5-5   --run-id claude-opus-5-5
 run --agent-arg model=claude-sonnet-5-5 --run-id claude-sonnet-5-5
 run --agent-arg model=claude-haiku-5-5  --run-id claude-haiku-5-5
 
-ollama pull llama3.1:8b        # any local model with tool calling
-run --agent-arg provider=openai --agent-arg model=llama3.1:8b --run-id ollama-llama3.1-8b
-
 uv run evals compare results/runs/claude-opus-5-5 results/runs/claude-sonnet-5-5 \
-    results/runs/claude-haiku-5-5 results/runs/ollama-llama3.1-8b --out results/models.md
+    results/runs/claude-haiku-5-5 results/colab/runs/ollama-qwen2.5-7b \
+    results/colab/runs/ollama-llama3.1-8b --out results/models.md
 ```
 
 Cost reasoning, in place of an invented figure. Each run is 180 trials with a budget of 150,000 tokens per trial, so at most about 27 million tokens (the reference agent finishes the model call that crosses the budget, so a trial can exceed it by one call). At the prices in [src/agent_evals/pricing.py](src/agent_evals/pricing.py), a run in which every trial exhausted its budget would cost between the all-input and the all-output bound:
@@ -445,18 +485,18 @@ This harness is deliberately narrower. The differences are of emphasis, not of c
 | Cost | Cost per successful task, with an interval, is in the headline table. |
 | Regressions | `evals diff` and `evals gate` are built in: flips in both directions, paired intervals, and an exit code for CI. |
 
-No dedicated run-comparison command, regression gate or cost-per-success metric was found on the Inspect documentation pages that were read. That is a statement about those pages, not a claim that Inspect cannot do these things. This project has no log viewer service, no multi-agent primitives, no Kubernetes sandbox and two model providers that have only been tested against fake transports; anyone who needs those should use Inspect.
+No dedicated run-comparison command, regression gate or cost-per-success metric was found on the Inspect documentation pages that were read. That is a statement about those pages, not a claim that Inspect cannot do these things. This project has no log viewer service, no multi-agent primitives and no Kubernetes sandbox; `OpenAICompatProvider` has been exercised live against Ollama, while `AnthropicProvider` has only been tested against fake transports. Anyone who needs those features should use Inspect.
 
 ## Limitations
 
-- **Reference agents only.** No model has been evaluated. The starter suite is small, hand-written and solvable by a script; it validates the harness and is not a benchmark.
+- **Open-weight models only; Anthropic API unmeasured.** `qwen2.5:7b` and `llama3.1:8b` have been evaluated on the starter suite via Ollama (`OpenAICompatProvider`), while proprietary Anthropic models and larger benchmarks remain unmeasured. The starter suite is small, hand-written and solvable by a script; it validates the harness and is not a general benchmark.
 - **The headline Wilson interval pools trials** as if they were independent. Repeated trials of one task are correlated, so that interval is somewhat too narrow. `evals diff` resamples tasks and does not share the weakness.
 - **Local environments are not a sandbox.** A per-trial directory is isolation by convention; `run_python` executes code with the user's privileges. Use `environment.image` for untrusted code.
 - **Docker has not been exercised against a daemon.** The container code path is tested through a fake command runner; the one test that needs a real daemon is marked `docker` and was skipped in this build.
-- **Model providers are tested against fake transports only**, including budget enforcement, refusals, context overflow and retries. Behaviour against the live APIs is unverified.
+- **Anthropic provider is tested against fake transports only**, including budget enforcement, refusals, context overflow and retries. `OpenAICompatProvider` has now been exercised end-to-end against live Ollama models on a Tesla T4 GPU; live Anthropic API behaviour remains unverified.
 - **Adapters are trusted.** Usage that an adapter does not report is invisible, and an adapter that blocks the event loop defeats concurrency (the wall-clock budget is still applied after it returns).
 - **Timed-out trials keep no partial trajectory**, and timed-out or crashed trials are failed without grading.
-- **The failure taxonomy is heuristic** and has only been checked against injected, synthetic failures.
+- **The failure taxonomy is heuristic.** It has been checked against injected, synthetic failures and applied to live `qwen2.5:7b` and `llama3.1:8b` trajectories, where most failures fell into `incorrect_result` because `run_python` errors were recovered or ignored before the model finished.
 - **The HTML report's script has no automated browser test.** Its structure, self-containment and escaping are tested; its behaviour was checked by hand in one browser.
 - **The rate limit counts trial starts**, not tokens.
 - **Judge cost is not included in cost per success**; it is stored in the grade details.
@@ -474,7 +514,7 @@ No dedicated run-comparison command, regression gate or cost-per-success metric 
 
 Not built, in rough priority order:
 
-1. Run the four model configurations in the projected section and replace "not yet run" with measured values.
+1. Run the three Anthropic Claude configurations in the projected section and replace "not yet run" with measured values (open-weight Ollama runs are completed above).
 2. A task-clustered interval for the headline success rate.
 3. Validate the Anthropic judge against the hand-labelled sample, and enlarge the sample beyond 24.
 4. Stream trajectories to disk during a trial, so that a timed-out trial keeps its partial trace.

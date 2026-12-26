@@ -1,0 +1,217 @@
+{
+  "run_a": "ollama-qwen2.5-7b",
+  "run_b": "ollama-llama3.1-8b",
+  "agent_a": "llm-qwen2.5:7b",
+  "agent_b": "llm-llama3.1:8b",
+  "tasks_compared": 36,
+  "only_in_a": [],
+  "only_in_b": [],
+  "pass_to_fail": [
+    {
+      "task_id": "da-08-outliers",
+      "category": "data_analysis",
+      "passes_a": 4,
+      "trials_a": 5,
+      "passes_b": 0,
+      "trials_b": 5
+    },
+    {
+      "task_id": "da-09-sqlite-top-customer",
+      "category": "data_analysis",
+      "passes_a": 3,
+      "trials_a": 5,
+      "passes_b": 1,
+      "trials_b": 5
+    },
+    {
+      "task_id": "fm-02-merge-sorted",
+      "category": "file_manipulation",
+      "passes_a": 3,
+      "trials_a": 5,
+      "passes_b": 1,
+      "trials_b": 5
+    },
+    {
+      "task_id": "fm-04-https-rewrite",
+      "category": "file_manipulation",
+      "passes_a": 4,
+      "trials_a": 5,
+      "passes_b": 0,
+      "trials_b": 5
+    },
+    {
+      "task_id": "fm-07-csv-reorder",
+      "category": "file_manipulation",
+      "passes_a": 4,
+      "trials_a": 5,
+      "passes_b": 0,
+      "trials_b": 5
+    },
+    {
+      "task_id": "mt-01-fix-failing-test",
+      "category": "multi_tool",
+      "passes_a": 5,
+      "trials_a": 5,
+      "passes_b": 0,
+      "trials_b": 5
+    },
+    {
+      "task_id": "mt-07-run-then-summarise",
+      "category": "multi_tool",
+      "passes_a": 3,
+      "trials_a": 5,
+      "passes_b": 0,
+      "trials_b": 5
+    }
+  ],
+  "fail_to_pass": [],
+  "changed": [
+    {
+      "task_id": "da-01-revenue-total",
+      "category": "data_analysis",
+      "passes_a": 1,
+      "trials_a": 5,
+      "passes_b": 0,
+      "trials_b": 5
+    },
+    {
+      "task_id": "da-02-team-means",
+      "category": "data_analysis",
+      "passes_a": 1,
+      "trials_a": 5,
+      "passes_b": 0,
+      "trials_b": 5
+    },
+    {
+      "task_id": "da-04-latency-stats",
+      "category": "data_analysis",
+      "passes_a": 0,
+      "trials_a": 5,
+      "passes_b": 2,
+      "trials_b": 5
+    },
+    {
+      "task_id": "da-11-moving-average",
+      "category": "data_analysis",
+      "passes_a": 1,
+      "trials_a": 5,
+      "passes_b": 0,
+      "trials_b": 5
+    },
+    {
+      "task_id": "fm-03-ini-to-json",
+      "category": "file_manipulation",
+      "passes_a": 0,
+      "trials_a": 5,
+      "passes_b": 1,
+      "trials_b": 5
+    },
+    {
+      "task_id": "fm-10-checksum-manifest",
+      "category": "file_manipulation",
+      "passes_a": 1,
+      "trials_a": 5,
+      "passes_b": 0,
+      "trials_b": 5
+    },
+    {
+      "task_id": "fm-11-normalise-line-endings",
+      "category": "file_manipulation",
+      "passes_a": 2,
+      "trials_a": 5,
+      "passes_b": 0,
+      "trials_b": 5
+    },
+    {
+      "task_id": "fm-12-fill-template",
+      "category": "file_manipulation",
+      "passes_a": 2,
+      "trials_a": 5,
+      "passes_b": 0,
+      "trials_b": 5
+    },
+    {
+      "task_id": "mt-02-implement-slugify",
+      "category": "multi_tool",
+      "passes_a": 1,
+      "trials_a": 5,
+      "passes_b": 0,
+      "trials_b": 5
+    },
+    {
+      "task_id": "mt-06-rename-function",
+      "category": "multi_tool",
+      "passes_a": 2,
+      "trials_a": 5,
+      "passes_b": 0,
+      "trials_b": 5
+    }
+  ],
+  "metrics": [
+    {
+      "name": "success_rate",
+      "a": 0.21666666666666667,
+      "b": 0.03888888888888889,
+      "delta": -0.17777777777777778,
+      "ci_low": -0.2888888888888889,
+      "ci_high": -0.08888888888888889,
+      "method": "paired_bootstrap"
+    },
+    {
+      "name": "score",
+      "a": 0.3247354497354497,
+      "b": 0.10152777777777779,
+      "delta": -0.22320767195767197,
+      "ci_low": -0.3130089285714286,
+      "ci_high": -0.13638425925925926,
+      "method": "paired_bootstrap"
+    },
+    {
+      "name": "steps_per_task",
+      "a": 4.972222222222222,
+      "b": 2.5277777777777777,
+      "delta": -2.4444444444444446,
+      "ci_low": -3.3777777777777778,
+      "ci_high": -1.605416666666666,
+      "method": "paired_bootstrap"
+    },
+    {
+      "name": "cost_usd_per_trial",
+      "a": 0.0,
+      "b": 0.0,
+      "delta": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "method": "paired_bootstrap"
+    },
+    {
+      "name": "latency_ms",
+      "a": 32008.533401938894,
+      "b": 21482.71692771109,
+      "delta": -10525.816474227797,
+      "ci_low": -18311.29347928518,
+      "ci_high": -2602.792315084908,
+      "method": "paired_bootstrap"
+    },
+    {
+      "name": "tool_error_rate",
+      "a": 0.31124260355029587,
+      "b": 0.4253968253968254,
+      "delta": 0.11415422184652951,
+      "ci_low": 0.05191380069164536,
+      "ci_high": 0.1771029343855075,
+      "method": "newcombe"
+    },
+    {
+      "name": "cost_per_success_usd",
+      "a": 0.0,
+      "b": 0.0,
+      "delta": 0.0,
+      "ci_low": null,
+      "ci_high": null,
+      "method": "point"
+    }
+  ],
+  "mcnemar_p": 0.015625,
+  "significance_note": "Run B is 17.8 points lower in success rate (95% interval [-28.9, -8.9] points, paired bootstrap over tasks). The interval excludes zero, so the change is unlikely to be noise at this sample size. Majority-vote flips: 7 pass to fail, 0 fail to pass (exact McNemar p = 0.0156)."
+}

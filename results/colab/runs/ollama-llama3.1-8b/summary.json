@@ -1,0 +1,95 @@
+{
+  "run_id": "ollama-llama3.1-8b",
+  "suite": "starter",
+  "agent": "llm-llama3.1:8b",
+  "model": "llama3.1:8b",
+  "trials": 5,
+  "tasks": 36,
+  "metrics": {
+    "success_rate": {
+      "mean": 0.03888888888888889,
+      "ci_low": 0.018963292190413962,
+      "ci_high": 0.07808477811507364,
+      "n": 180
+    },
+    "cost_per_success_usd": {
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n": 7
+    },
+    "steps_per_task": {
+      "mean": 2.5277777777777777,
+      "ci_low": 2.261111111111111,
+      "ci_high": 2.811111111111111,
+      "n": 180
+    },
+    "tool_error_rate": {
+      "mean": 0.4253968253968254,
+      "ci_low": 0.3720204628243187,
+      "ci_high": 0.48057085270334204,
+      "n": 315
+    },
+    "latency_ms": {
+      "p50": 9566.148558999657,
+      "p90": 57848.78820900008,
+      "p99": 120004.99105490991
+    }
+  },
+  "extra_metrics": {},
+  "by_category": {
+    "data_analysis": {
+      "success_rate": {
+        "mean": 0.05,
+        "ci_low": 0.01714950216439568,
+        "ci_high": 0.1370051647634852,
+        "n": 60
+      }
+    },
+    "file_manipulation": {
+      "success_rate": {
+        "mean": 0.06666666666666667,
+        "ci_low": 0.026228698724506214,
+        "ci_high": 0.1592535731319717,
+        "n": 60
+      }
+    },
+    "multi_tool": {
+      "success_rate": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.06017185214208986,
+        "n": 60
+      }
+    }
+  },
+  "counts": {
+    "expected": 180,
+    "completed": 180,
+    "passed": 7,
+    "failed": 173,
+    "errored": 10
+  },
+  "usage": {
+    "input_tokens": 45069,
+    "output_tokens": 34993,
+    "cache_read_tokens": 228158,
+    "cache_write_tokens": 0,
+    "cost_usd": 0.0
+  },
+  "failure_taxonomy": {
+    "budget_exhaustion": 10,
+    "loop": 3,
+    "bad_arguments": 7,
+    "incorrect_result": 153
+  },
+  "stop_reasons": {
+    "completed": 170,
+    "timeout": 10
+  },
+  "unpriced_models": [
+    "llama3.1:8b"
+  ],
+  "seed": 0,
+  "harness_version": "0.1.0"
+}

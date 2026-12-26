@@ -1,0 +1,5 @@
+gate: FAIL
+baseline  ollama-qwen2.5-7b: 21.7%
+candidate ollama-llama3.1-8b: 3.9%
+drop      +17.8 points (95% interval +8.9 to +28.9 points), allowed 5.0
+reason    drop of 17.8 points exceeds the allowed 5.0

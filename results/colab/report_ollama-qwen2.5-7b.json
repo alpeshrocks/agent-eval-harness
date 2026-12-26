@@ -1,0 +1,639 @@
+{
+  "run": {
+    "run_id": "ollama-qwen2.5-7b",
+    "suite": "starter",
+    "suite_path": "suites/starter",
+    "agent": "llm-qwen2.5:7b",
+    "agent_spec": "llm",
+    "agent_args": {
+      "provider": "openai",
+      "model": "qwen2.5:7b"
+    },
+    "seed": 0,
+    "trials": 5,
+    "tasks": [
+      "da-01-revenue-total",
+      "da-02-team-means",
+      "da-03-top-products",
+      "da-04-latency-stats",
+      "da-05-order-status",
+      "da-06-weekday-counts",
+      "da-07-join-spend",
+      "da-08-outliers",
+      "da-09-sqlite-top-customer",
+      "da-10-word-frequency",
+      "da-11-moving-average",
+      "da-12-largest-increase",
+      "fm-01-rename-extension",
+      "fm-02-merge-sorted",
+      "fm-03-ini-to-json",
+      "fm-04-https-rewrite",
+      "fm-05-sort-inbox",
+      "fm-06-line-counts",
+      "fm-07-csv-reorder",
+      "fm-08-dedupe-lines",
+      "fm-09-split-jsonl",
+      "fm-10-checksum-manifest",
+      "fm-11-normalise-line-endings",
+      "fm-12-fill-template",
+      "mt-01-fix-failing-test",
+      "mt-02-implement-slugify",
+      "mt-03-config-driven-report",
+      "mt-04-csv-to-sqlite",
+      "mt-05-log-triage",
+      "mt-06-rename-function",
+      "mt-07-run-then-summarise",
+      "mt-08-validate-and-quarantine",
+      "mt-09-install-order",
+      "mt-10-add-cli-flag",
+      "mt-11-migrate-schema",
+      "mt-12-reconcile"
+    ],
+    "task_filter": null,
+    "workers": 4,
+    "rate_limit": null,
+    "git_sha": "ece497efc2b5ce3394c6f13d8b7aa7cf5cf8ea2e",
+    "harness_version": "0.1.0",
+    "started": "2026-12-26T03:18:51+00:00",
+    "finished": "2026-12-26T03:43:25+00:00"
+  },
+  "summary": {
+    "run_id": "ollama-qwen2.5-7b",
+    "suite": "starter",
+    "agent": "llm-qwen2.5:7b",
+    "model": "qwen2.5:7b",
+    "trials": 5,
+    "tasks": 36,
+    "metrics": {
+      "success_rate": {
+        "mean": 0.21666666666666667,
+        "ci_low": 0.16274157861520305,
+        "ci_high": 0.28243253687371095,
+        "n": 180
+      },
+      "cost_per_success_usd": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 39
+      },
+      "steps_per_task": {
+        "mean": 4.972222222222222,
+        "ci_low": 4.505416666666667,
+        "ci_high": 5.466805555555556,
+        "n": 180
+      },
+      "tool_error_rate": {
+        "mean": 0.31124260355029587,
+        "ci_low": 0.2809380309399679,
+        "ci_high": 0.3432556312744219,
+        "n": 845
+      },
+      "latency_ms": {
+        "p50": 20866.635001000075,
+        "p90": 80430.29391609991,
+        "p99": 120008.53180490006
+      }
+    },
+    "extra_metrics": {},
+    "by_category": {
+      "data_analysis": {
+        "success_rate": {
+          "mean": 0.16666666666666666,
+          "ci_low": 0.0931317697919145,
+          "ci_high": 0.2803161316361453,
+          "n": 60
+        }
+      },
+      "file_manipulation": {
+        "success_rate": {
+          "mean": 0.3,
+          "ci_low": 0.19898166138769108,
+          "ci_high": 0.42508707946914487,
+          "n": 60
+        }
+      },
+      "multi_tool": {
+        "success_rate": {
+          "mean": 0.18333333333333332,
+          "ci_low": 0.10557796889197638,
+          "ci_high": 0.2991975374646805,
+          "n": 60
+        }
+      }
+    },
+    "counts": {
+      "expected": 180,
+      "completed": 180,
+      "passed": 39,
+      "failed": 141,
+      "errored": 7
+    },
+    "usage": {
+      "input_tokens": 73394,
+      "output_tokens": 80961,
+      "cache_read_tokens": 780354,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.0
+    },
+    "failure_taxonomy": {
+      "budget_exhaustion": 7,
+      "loop": 6,
+      "bad_arguments": 1,
+      "premature_stop": 5,
+      "incorrect_result": 122
+    },
+    "stop_reasons": {
+      "completed": 173,
+      "timeout": 7
+    },
+    "unpriced_models": [
+      "qwen2.5:7b"
+    ],
+    "seed": 0,
+    "harness_version": "0.1.0"
+  },
+  "tasks": [
+    {
+      "task_id": "da-01-revenue-total",
+      "category": "data_analysis",
+      "passed": 1,
+      "trials": 5,
+      "score": 0.2,
+      "steps": 4.4,
+      "latency_ms": 52982.68547480004,
+      "cost_usd": 0.0,
+      "labels": [
+        "budget_exhaustion",
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "da-02-team-means",
+      "category": "data_analysis",
+      "passed": 1,
+      "trials": 5,
+      "score": 0.2,
+      "steps": 5.8,
+      "latency_ms": 57866.67703219996,
+      "cost_usd": 0.0,
+      "labels": [
+        "budget_exhaustion",
+        "incorrect_result",
+        "loop"
+      ]
+    },
+    {
+      "task_id": "da-03-top-products",
+      "category": "data_analysis",
+      "passed": 0,
+      "trials": 5,
+      "score": 0.0,
+      "steps": 5.2,
+      "latency_ms": 61024.88948799994,
+      "cost_usd": 0.0,
+      "labels": [
+        "budget_exhaustion",
+        "incorrect_result",
+        "loop"
+      ]
+    },
+    {
+      "task_id": "da-04-latency-stats",
+      "category": "data_analysis",
+      "passed": 0,
+      "trials": 5,
+      "score": 0.0,
+      "steps": 3.2,
+      "latency_ms": 34908.19729239995,
+      "cost_usd": 0.0,
+      "labels": [
+        "budget_exhaustion",
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "da-05-order-status",
+      "category": "data_analysis",
+      "passed": 0,
+      "trials": 5,
+      "score": 0.0,
+      "steps": 5.8,
+      "latency_ms": 39685.8125814,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result",
+        "loop"
+      ]
+    },
+    {
+      "task_id": "da-06-weekday-counts",
+      "category": "data_analysis",
+      "passed": 0,
+      "trials": 5,
+      "score": 0.0,
+      "steps": 6.4,
+      "latency_ms": 65479.375544999995,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result",
+        "loop"
+      ]
+    },
+    {
+      "task_id": "da-07-join-spend",
+      "category": "data_analysis",
+      "passed": 0,
+      "trials": 5,
+      "score": 0.0,
+      "steps": 4.0,
+      "latency_ms": 64142.01057800003,
+      "cost_usd": 0.0,
+      "labels": [
+        "budget_exhaustion",
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "da-08-outliers",
+      "category": "data_analysis",
+      "passed": 4,
+      "trials": 5,
+      "score": 0.8,
+      "steps": 5.0,
+      "latency_ms": 35329.86658960003,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "da-09-sqlite-top-customer",
+      "category": "data_analysis",
+      "passed": 3,
+      "trials": 5,
+      "score": 0.6,
+      "steps": 2.0,
+      "latency_ms": 14645.256685600043,
+      "cost_usd": 0.0,
+      "labels": [
+        "premature_stop"
+      ]
+    },
+    {
+      "task_id": "da-10-word-frequency",
+      "category": "data_analysis",
+      "passed": 0,
+      "trials": 5,
+      "score": 0.0,
+      "steps": 4.8,
+      "latency_ms": 18568.3258024,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "da-11-moving-average",
+      "category": "data_analysis",
+      "passed": 1,
+      "trials": 5,
+      "score": 0.2,
+      "steps": 3.6,
+      "latency_ms": 21604.179208999994,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "da-12-largest-increase",
+      "category": "data_analysis",
+      "passed": 0,
+      "trials": 5,
+      "score": 0.1,
+      "steps": 3.6,
+      "latency_ms": 16262.745789199995,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "fm-01-rename-extension",
+      "category": "file_manipulation",
+      "passed": 0,
+      "trials": 5,
+      "score": 0.2,
+      "steps": 3.2,
+      "latency_ms": 11064.519942799985,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "fm-02-merge-sorted",
+      "category": "file_manipulation",
+      "passed": 3,
+      "trials": 5,
+      "score": 0.6,
+      "steps": 4.4,
+      "latency_ms": 23281.43403839999,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "fm-03-ini-to-json",
+      "category": "file_manipulation",
+      "passed": 0,
+      "trials": 5,
+      "score": 0.0,
+      "steps": 3.0,
+      "latency_ms": 11044.122927200055,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "fm-04-https-rewrite",
+      "category": "file_manipulation",
+      "passed": 4,
+      "trials": 5,
+      "score": 0.96,
+      "steps": 9.8,
+      "latency_ms": 33035.2589116,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "fm-05-sort-inbox",
+      "category": "file_manipulation",
+      "passed": 0,
+      "trials": 5,
+      "score": 0.16,
+      "steps": 2.6,
+      "latency_ms": 58484.240495,
+      "cost_usd": 0.0,
+      "labels": [
+        "budget_exhaustion",
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "fm-06-line-counts",
+      "category": "file_manipulation",
+      "passed": 0,
+      "trials": 5,
+      "score": 0.0,
+      "steps": 6.2,
+      "latency_ms": 21315.544616599982,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "fm-07-csv-reorder",
+      "category": "file_manipulation",
+      "passed": 4,
+      "trials": 5,
+      "score": 0.8,
+      "steps": 3.8,
+      "latency_ms": 12446.901274199945,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "fm-08-dedupe-lines",
+      "category": "file_manipulation",
+      "passed": 1,
+      "trials": 5,
+      "score": 0.4,
+      "steps": 3.6,
+      "latency_ms": 40850.45002140002,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "fm-09-split-jsonl",
+      "category": "file_manipulation",
+      "passed": 1,
+      "trials": 5,
+      "score": 0.4,
+      "steps": 11.0,
+      "latency_ms": 63732.33264999992,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "fm-10-checksum-manifest",
+      "category": "file_manipulation",
+      "passed": 1,
+      "trials": 5,
+      "score": 0.2,
+      "steps": 5.0,
+      "latency_ms": 28119.819623999956,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result",
+        "loop"
+      ]
+    },
+    {
+      "task_id": "fm-11-normalise-line-endings",
+      "category": "file_manipulation",
+      "passed": 2,
+      "trials": 5,
+      "score": 0.4,
+      "steps": 5.4,
+      "latency_ms": 24444.600010600017,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "fm-12-fill-template",
+      "category": "file_manipulation",
+      "passed": 2,
+      "trials": 5,
+      "score": 0.4,
+      "steps": 3.2,
+      "latency_ms": 11130.57341060005,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "mt-01-fix-failing-test",
+      "category": "multi_tool",
+      "passed": 5,
+      "trials": 5,
+      "score": 1.0,
+      "steps": 6.2,
+      "latency_ms": 30133.103695799993,
+      "cost_usd": 0.0,
+      "labels": []
+    },
+    {
+      "task_id": "mt-02-implement-slugify",
+      "category": "multi_tool",
+      "passed": 1,
+      "trials": 5,
+      "score": 0.2,
+      "steps": 2.2,
+      "latency_ms": 8642.37578680004,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result",
+        "premature_stop"
+      ]
+    },
+    {
+      "task_id": "mt-03-config-driven-report",
+      "category": "multi_tool",
+      "passed": 0,
+      "trials": 5,
+      "score": 0.0,
+      "steps": 5.8,
+      "latency_ms": 27752.275813600027,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "mt-04-csv-to-sqlite",
+      "category": "multi_tool",
+      "passed": 0,
+      "trials": 5,
+      "score": 0.64,
+      "steps": 3.8,
+      "latency_ms": 26396.21882539998,
+      "cost_usd": 0.0,
+      "labels": [
+        "bad_arguments",
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "mt-05-log-triage",
+      "category": "multi_tool",
+      "passed": 0,
+      "trials": 5,
+      "score": 0.3,
+      "steps": 4.4,
+      "latency_ms": 36523.61132540009,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result",
+        "loop"
+      ]
+    },
+    {
+      "task_id": "mt-06-rename-function",
+      "category": "multi_tool",
+      "passed": 2,
+      "trials": 5,
+      "score": 0.64,
+      "steps": 10.0,
+      "latency_ms": 38422.9995832,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "mt-07-run-then-summarise",
+      "category": "multi_tool",
+      "passed": 3,
+      "trials": 5,
+      "score": 0.8,
+      "steps": 8.6,
+      "latency_ms": 47834.15049980003,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "mt-08-validate-and-quarantine",
+      "category": "multi_tool",
+      "passed": 0,
+      "trials": 5,
+      "score": 0.45714285714285713,
+      "steps": 12.0,
+      "latency_ms": 30757.06175520004,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "mt-09-install-order",
+      "category": "multi_tool",
+      "passed": 0,
+      "trials": 5,
+      "score": 0.0,
+      "steps": 2.2,
+      "latency_ms": 4165.7664888,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "mt-10-add-cli-flag",
+      "category": "multi_tool",
+      "passed": 0,
+      "trials": 5,
+      "score": 0.5,
+      "steps": 2.8,
+      "latency_ms": 20468.523932599965,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result",
+        "premature_stop"
+      ]
+    },
+    {
+      "task_id": "mt-11-migrate-schema",
+      "category": "multi_tool",
+      "passed": 0,
+      "trials": 5,
+      "score": 0.5333333333333333,
+      "steps": 3.0,
+      "latency_ms": 33647.95026499996,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result"
+      ]
+    },
+    {
+      "task_id": "mt-12-reconcile",
+      "category": "multi_tool",
+      "passed": 0,
+      "trials": 5,
+      "score": 0.0,
+      "steps": 3.0,
+      "latency_ms": 26113.344508200043,
+      "cost_usd": 0.0,
+      "labels": [
+        "incorrect_result"
+      ]
+    }
+  ]
+}
