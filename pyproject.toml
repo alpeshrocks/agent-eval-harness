@@ -53,6 +53,7 @@ ignore = [
 "tests/**" = ["S108", "S311", "S105", "S106", "E501"]  # long literals in test data
 "src/agent_evals/cli.py" = ["B008"]
 "src/agent_evals/html_report.py" = ["E501"]  # embedded page template
+"notebooks/**" = ["T20"]  # print output is standard in notebooks
 
 [tool.mypy]
 python_version = "3.12"
